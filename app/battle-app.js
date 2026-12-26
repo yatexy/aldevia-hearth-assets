@@ -1,4 +1,4 @@
-/* Aldevia Hearth Cloud App Bundle (lr-battle-css) v=my4c9fmo */
+/* Aldevia Hearth Cloud App Bundle (lr-battle-css) v=my4d2fep */
 (function(){
   if (typeof document !== 'undefined' && !document.getElementById("lr-battle-css")) {
     const st = document.createElement('style');
@@ -143,8 +143,8 @@
     any_character: 'any_character', '任意角色': 'any_character', '所有角色': 'any_character',
     friendly_minion: 'friendly_minion', '我方随从': 'friendly_minion', '友方随从': 'friendly_minion',
     enemy_minion: 'enemy_minion', '敌方随从': 'enemy_minion',
-    friendly_hero: 'friendly_hero', '我方英雄': 'friendly_hero', '己方英雄': 'friendly_hero',
-    enemy_hero: 'enemy_hero', '敌方英雄': 'enemy_hero',
+    friendly_hero: 'friendly_hero', '我方英雄': 'friendly_hero', '己方英雄': 'friendly_hero', '我方': 'friendly_hero',
+    enemy_hero: 'enemy_hero', '敌方英雄': 'enemy_hero', '敌方': 'enemy_hero',
     any_hero: 'any_hero', '任意英雄': 'any_hero'
   });
   const TRIGGER_EVENT_ALIASES = Object.freeze({
@@ -171,9 +171,10 @@
       if (!item || typeof item !== 'object') continue;
       const subject = TRIGGER_SUBJECT_ALIASES[String(item.subject || item.who || 'self').trim()] || '';
       const event = TRIGGER_EVENT_ALIASES[String(item.event || item.when || '').trim()] || '';
-      if (!subject || !event || !item.effect) continue;
+      const rawEff = item.effect || item.action;
+      if (!subject || !event || !rawEff) continue;
       try {
-        out.push({ subject, event, effect: normalizeEffect(item.effect) });
+        out.push({ subject, event, effect: normalizeEffect(rawEff) });
       } catch (_e) { /* skip malformed trigger safely */ }
     }
     return out;
@@ -260,12 +261,17 @@
   });
   const TARGET_ALIASES = Object.freeze({
     '自选': 'choose', '自选目标': 'choose', '指定': 'choose', '单体': 'choose',
+    '敌方随从': 'enemy_minion', '一个敌方随从': 'enemy_minion',
+    '友方随从': 'friendly_minion', '一个友方随从': 'friendly_minion',
+    '任意随从': 'any_minion', '一个随从': 'any_minion',
+    '任意角色': 'any_character', '一个角色': 'any_character',
+    '敌方角色': 'enemy_character', '一个敌人': 'enemy_character',
     '敌方英雄': 'enemy_hero', '己方英雄': 'self_hero', '自身': 'self', '自己': 'self',
-    '全体敌方随从': 'all_enemy_minions', '敌方随从': 'all_enemy_minions',
+    '全体敌方随从': 'all_enemy_minions',
     '所有敌人': 'all_enemies', '全体敌人': 'all_enemies',
     '所有随从': 'all_minions', '全场随从': 'all_minions',
     '所有角色': 'all_characters', '全场角色': 'all_characters',
-    '全体友方随从': 'all_friendly_minions', '友方随从': 'all_friendly_minions',
+    '全体友方随从': 'all_friendly_minions',
     '随机敌人': 'random_enemy', '随机敌方随从': 'random_enemy_minion',
     '随机友方随从': 'random_friendly_minion'
   });
@@ -661,16 +667,19 @@
   function sanitizeBattleConfig(raw, catalogList, bossPresets, randomSeed) {
     const base = raw && typeof raw === 'object' ? clone(raw) : {};
     const presetMap = bossPresets || (typeof globalThis !== 'undefined' && globalThis.LRBossPresets) || {};
-    const preset = base.boss_preset && presetMap[base.boss_preset] ? clone(presetMap[base.boss_preset]) : null;
+    const presetKey = base.boss_preset || base.preset_id || '';
+    const preset = presetKey && presetMap[presetKey] ? clone(presetMap[presetKey]) : null;
     if (preset) {
-      base.tier = base.tier || preset.tier;
+      base.boss_preset = presetKey;
+      base.tier = base.tier || (base.enemy && base.enemy.tier) || preset.tier;
       base.boss_rules = (Array.isArray(base.boss_rules) && base.boss_rules.length) ? base.boss_rules : (preset.boss_rules || []);
       base.enemy = Object.assign({}, preset.enemy || {}, base.enemy || {});
     }
     const battleId = /^[a-z0-9_-]{1,64}$/i.test(base.battle_id || '')
       ? base.battle_id
       : 'lr-battle-' + Math.abs(String(base.battle_id || 'default').split('').reduce((a, c) => ((a << 5) - a + c.charCodeAt(0)) | 0, 0));
-    const tier = ['normal', 'elite', 'boss'].includes(base.tier) ? base.tier : 'normal';
+    const rawTier = base.tier || (base.enemy && base.enemy.tier) || 'normal';
+    const tier = ['normal', 'elite', 'boss'].includes(rawTier) ? rawTier : 'normal';
     const maxSpecial = tier === 'boss' ? 12 : tier === 'elite' ? 6 : 3;
     const maxRules = tier === 'boss' ? 2 : tier === 'elite' ? 1 : 0;
     const catalogMap = Object.fromEntries(catalogList.map(c => [c.id, c]));
@@ -703,7 +712,12 @@
       ? enemyRaw.deck_ids.filter(id => Boolean(catalogMap[id]))
       : [];
     if (deckIds.length !== 30) {
-      deckIds = sampleDeckFromCatalog(allCards, enemyRaw.deck_recipe, randomSeed || battleId, [...featuredIds, ...specialCards.map(c => c.id)], tier);
+      // Lock enemy 30-card deck composition deterministically to battleId so restarting the same battle
+      // preserves both decks identically while coin flip & shuffle order re-roll fresh!
+      const recipeInput = enemyRaw.deck_recipe || (enemyRaw.factions || enemyRaw.regions || enemyRaw.faction ? {
+        factions: enemyRaw.factions || enemyRaw.regions || (enemyRaw.faction ? [enemyRaw.faction] : undefined)
+      } : null);
+      deckIds = sampleDeckFromCatalog(allCards, recipeInput, 'enemy_deck::' + battleId, [...featuredIds, ...specialCards.map(c => c.id)], tier);
     }
 
     return {
@@ -4386,7 +4400,7 @@
   const esc = v => String(v == null ? '' : v).replace(/[&<>"']/g, c => escMap[c]);
   const fmtCardText = v => esc(v || '').replace(/战吼|亡语|嘲讽|圣盾|突袭|冲锋|吸血|剧毒|风怒|潜行|复生|扰魔|冻结|发现|回响|抉择|超杀|法术伤害|对战开始时|回合结束时|回合开始时/g, m => '<b>' + m + '</b>');
   const wait = ms => new Promise(r => setTimeout(r, ms));
-  const ASSET_VER = 'my4c9fmo';
+  const ASSET_VER = 'my4d2fep';
   let artBaseUrl = '';
   let currentChapter = 1;
   let userAvatarUrl = '';
