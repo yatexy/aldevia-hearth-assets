@@ -1,4 +1,4 @@
-/* Aldevia Hearth Cloud App Bundle (lr-reward-css) v=my5it6vu */
+/* Aldevia Hearth Cloud App Bundle (lr-reward-css) v=my5j5yuc */
 (function(){
   if (typeof document !== 'undefined' && !document.getElementById("lr-reward-css")) {
     const st = document.createElement('style');
