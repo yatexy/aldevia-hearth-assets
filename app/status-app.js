@@ -1,4 +1,4 @@
-/* Aldevia Hearth Cloud App Bundle (lr-status-css) v=my60ek3q */
+/* Aldevia Hearth Cloud App Bundle (lr-status-css) v=my60f4n0 */
 (function(){
   if (typeof document !== 'undefined' && !document.getElementById("lr-status-css")) {
     const st = document.createElement('style');

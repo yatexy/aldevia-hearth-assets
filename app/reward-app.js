@@ -1,4 +1,4 @@
-/* Aldevia Hearth Cloud App Bundle (lr-reward-css) v=my60ek3q */
+/* Aldevia Hearth Cloud App Bundle (lr-reward-css) v=my60f4n0 */
 (function(){
   if (typeof document !== 'undefined' && !document.getElementById("lr-reward-css")) {
     const st = document.createElement('style');
@@ -205,7 +205,7 @@
   }
 
   const SOURCE_META = {
-    battle: { kicker: '战后战利秘牌', defaultTitle: '战利秘牌四选一', focus: '' },
+    battle: { kicker: '绝对公正命运骰', defaultTitle: '战利秘牌四选一', focus: '' },
     training: { kicker: '演武锻炼收获', defaultTitle: '演武锤炼 · 秘技领悟', focus: '' },
     cultivation: { kicker: '功法修炼顿悟', defaultTitle: '潜心修炼 · 秘法突破', focus: 'spell' },
     mentorship: { kicker: '名师指点传授', defaultTitle: '名师教导 · 心得真传', focus: '' },
