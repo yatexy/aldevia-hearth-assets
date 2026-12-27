@@ -1,4 +1,4 @@
-/* Aldevia Hearth Cloud App Bundle (lr-battle-css) v=my5k3b1f */
+/* Aldevia Hearth Cloud App Bundle (lr-battle-css) v=my5lmwa4 */
 (function(){
   if (typeof document !== 'undefined' && !document.getElementById("lr-battle-css")) {
     const st = document.createElement('style');
@@ -513,26 +513,33 @@
       }
     }
 
+    // Exclude player-only starter & bond cards from random enemy decks unless explicitly requested!
+    const allowBond = Boolean(factionWeights && factionWeights.bond);
+    const enemyPoolBase = collectible.filter(c => {
+      if (!allowBond && (c.faction === 'bond' || String(c.id || '').startsWith('starter_'))) return false;
+      return true;
+    });
+
     // Optional regional chapter filter + progressive chapter cap so early-chapter enemies never pull Ch7-8 endgame monsters!
     const allowedChapters = (recipe && Array.isArray(recipe.chapters) && recipe.chapters.length)
       ? new Set(recipe.chapters.map(Number).filter(n => n >= 1 && n <= 8))
       : null;
     const maxAllowedChapter = allowedChapters
-      ? Math.max(...allowedChapters) + 1
+      ? Math.max(...allowedChapters)
       : (chapterHint > 0 && tier !== 'boss' ? Math.min(8, chapterHint + 1) : 8);
 
     const inOriginPool = c => {
       if (factionWeights && !factionWeights[c.faction]) return false;
       const cardCh = Number(c.chapter || 1);
+      if (allowedChapters) return allowedChapters.has(cardCh);
       if (cardCh > maxAllowedChapter) return false;
-      if (allowedChapters && !allowedChapters.has(cardCh) && c.pool !== 'universal') return false;
       return true;
     };
-    const originPool = collectible.filter(inOriginPool);
+    const originPool = enemyPoolBase.filter(inOriginPool);
     const factionOnlyPool = factionWeights
-      ? collectible.filter(c => Boolean(factionWeights[c.faction]) && Number(c.chapter || 1) <= maxAllowedChapter)
-      : collectible.filter(c => Number(c.chapter || 1) <= maxAllowedChapter);
-    const fallbackPool = originPool.length >= 10 ? originPool : (factionOnlyPool.length >= 10 ? factionOnlyPool : collectible);
+      ? enemyPoolBase.filter(c => Boolean(factionWeights[c.faction]) && Number(c.chapter || 1) <= maxAllowedChapter)
+      : enemyPoolBase.filter(c => Number(c.chapter || 1) <= maxAllowedChapter);
+    const fallbackPool = originPool.length >= 10 ? originPool : (factionOnlyPool.length >= 10 ? factionOnlyPool : enemyPoolBase);
 
     // Weighted faction picker (when half-blood/multi-faction weights are provided)
     const facKeys = factionWeights ? Object.keys(factionWeights) : null;
@@ -547,10 +554,13 @@
       return facKeys[0];
     };
 
-    // Strict Legendary bounds by enemy tier (and gentle cap for Ch1-2 normal mobs):
-    const maxLegendaries = tier === 'normal'
+    // Strict Legendary bounds by enemy tier (honoring explicit recipe.max_legendaries when provided!):
+    const defaultMaxLeg = tier === 'normal'
       ? (chapterHint > 0 && chapterHint <= 2 ? 1 : 2)
       : (tier === 'elite' ? 5 : 15);
+    const maxLegendaries = (recipe && recipe.max_legendaries != null && Number.isFinite(Number(recipe.max_legendaries)))
+      ? clamp(Number(recipe.max_legendaries), 0, defaultMaxLeg)
+      : defaultMaxLeg;
     const minLegendaries = tier === 'boss' ? clamp((recipe && recipe.min_legendaries) || 5, 5, 15) : 0;
 
     const out = [];
@@ -739,17 +749,28 @@
       : [];
 
     const allCards = Object.values(catalogMap);
-    const enemyRaw = base.enemy && typeof base.enemy === 'object' ? base.enemy : {};
+    const enemyRaw = base.enemy && typeof base.enemy === 'object' ? clone(base.enemy) : {};
+    if (!enemyRaw.name && base.enemy_name) enemyRaw.name = base.enemy_name;
+    if (!enemyRaw.title && base.enemy_title) enemyRaw.title = base.enemy_title;
+    if (!enemyRaw.description && base.enemy_desc) enemyRaw.description = base.enemy_desc;
+    if (!enemyRaw.max_health && (enemyRaw.hp || base.enemy_hp)) enemyRaw.max_health = enemyRaw.hp || base.enemy_hp;
+    const mergedRecipe = Object.assign(
+      {},
+      base.deck_recipe && typeof base.deck_recipe === 'object' ? base.deck_recipe : {},
+      enemyRaw.deck_recipe && typeof enemyRaw.deck_recipe === 'object' ? enemyRaw.deck_recipe : {}
+    );
+    if (!mergedRecipe.chapter && base.chapter) mergedRecipe.chapter = base.chapter;
+    if (!mergedRecipe.factions && !mergedRecipe.faction && (enemyRaw.factions || enemyRaw.regions || enemyRaw.faction || base.enemy_faction)) {
+      const f = enemyRaw.factions || enemyRaw.regions || enemyRaw.faction || base.enemy_faction;
+      if (Array.isArray(f)) mergedRecipe.factions = f;
+      else if (f) mergedRecipe.faction = f;
+    }
     const featuredIds = Array.isArray(enemyRaw.featured_cards) ? enemyRaw.featured_cards.filter(id => Boolean(catalogMap[id])) : [];
     let deckIds = Array.isArray(enemyRaw.deck_ids)
       ? enemyRaw.deck_ids.filter(id => Boolean(catalogMap[id]))
       : [];
     if (deckIds.length !== 30) {
-      // Lock enemy 30-card deck composition deterministically to battleId so restarting the same battle
-      // preserves both decks identically while coin flip & shuffle order re-roll fresh!
-      const recipeInput = enemyRaw.deck_recipe || (enemyRaw.factions || enemyRaw.regions || enemyRaw.faction ? {
-        factions: enemyRaw.factions || enemyRaw.regions || (enemyRaw.faction ? [enemyRaw.faction] : undefined)
-      } : null);
+      const recipeInput = Object.keys(mergedRecipe).length ? mergedRecipe : null;
       deckIds = sampleDeckFromCatalog(allCards, recipeInput, 'enemy_deck::' + battleId, [...featuredIds, ...specialCards.map(c => c.id)], tier);
     }
 
@@ -4434,7 +4455,7 @@
   const esc = v => String(v == null ? '' : v).replace(/[&<>"']/g, c => escMap[c]);
   const fmtCardText = v => esc(v || '').replace(/战吼|亡语|嘲讽|圣盾|突袭|冲锋|吸血|剧毒|风怒|潜行|复生|扰魔|冻结|发现|回响|抉择|超杀|法术伤害|对战开始时|回合结束时|回合开始时/g, m => '<b>' + m + '</b>');
   const wait = ms => new Promise(r => setTimeout(r, ms));
-  const ASSET_VER = 'my5k3b1f';
+  const ASSET_VER = 'my5lmwa4';
   let artBaseUrl = '';
   let currentChapter = 1;
   let userAvatarUrl = '';
@@ -5145,6 +5166,38 @@
     });
   }
 
+  function parseLooseJson(raw) {
+    if (!raw) return null;
+    try { return JSON.parse(raw); } catch (_e) {}
+    try {
+      // Tolerant converter for AI-emitted single-quoted JSON (e.g. {'protocol':'lr-hearth-v1',...})
+      let out = '', inSingle = false, inDouble = false, escNext = false;
+      for (let i = 0; i < raw.length; i += 1) {
+        const ch = raw[i];
+        if (escNext) { out += ch; escNext = false; continue; }
+        if (ch === '\\') { out += ch; escNext = true; continue; }
+        if (inSingle) {
+          if (ch === "'") { inSingle = false; out += '"'; }
+          else if (ch === '"') out += '\\"';
+          else out += ch;
+        } else if (inDouble) {
+          if (ch === '"') inDouble = false;
+          out += ch;
+        } else if (ch === "'") {
+          inSingle = true; out += '"';
+        } else if (ch === '"') {
+          inDouble = true; out += '"';
+        } else {
+          out += ch;
+        }
+      }
+      out = out.replace(/,\s*([}\]])/g, '$1');
+      return JSON.parse(out);
+    } catch (_e2) {
+      return null;
+    }
+  }
+
   function parseBattleJsonFromText(text) {
     if (!text) return null;
     const m = String(text).match(/<HearthBattle\s*>([\s\S]*?)<\/HearthBattle\s*>/i);
@@ -5159,7 +5212,7 @@
     const firstBrace = raw.indexOf('{');
     const lastBrace = raw.lastIndexOf('}');
     if (firstBrace >= 0 && lastBrace > firstBrace) raw = raw.slice(firstBrace, lastBrace + 1);
-    try { return JSON.parse(raw); } catch (_err) { return null; }
+    return parseLooseJson(raw);
   }
 
   function readFromCurrentMessage() {

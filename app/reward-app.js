@@ -1,4 +1,4 @@
-/* Aldevia Hearth Cloud App Bundle (lr-reward-css) v=my5k3b1f */
+/* Aldevia Hearth Cloud App Bundle (lr-reward-css) v=my5lmwa4 */
 (function(){
   if (typeof document !== 'undefined' && !document.getElementById("lr-reward-css")) {
     const st = document.createElement('style');
@@ -175,7 +175,19 @@
       let s = m[1].trim().replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/i, '').replace(/\\_/g, '_');
       const a = s.indexOf('{'), b = s.lastIndexOf('}');
       if (a >= 0 && b > a) s = s.slice(a, b + 1);
-      return JSON.parse(s);
+      try { return JSON.parse(s); } catch (_e) {}
+      let out = '', inS = false, inD = false, escN = false;
+      for (let i = 0; i < s.length; i += 1) {
+        const ch = s[i];
+        if (escN) { out += ch; escN = false; continue; }
+        if (ch === '\\') { out += ch; escN = true; continue; }
+        if (inS) { if (ch === "'") { inS = false; out += '"'; } else if (ch === '"') out += '\\"'; else out += ch; }
+        else if (inD) { if (ch === '"') inD = false; out += ch; }
+        else if (ch === "'") { inS = true; out += '"'; }
+        else if (ch === '"') { inD = true; out += '"'; }
+        else out += ch;
+      }
+      return JSON.parse(out.replace(/,\s*([}\]])/g, '$1'));
     } catch (_err) {
       return null;
     }
@@ -262,7 +274,7 @@
       (rawStory.deathrattle && rawStory.deathrattle.target === 'enemy_hero') ||
       /自伤|疲劳|弃牌|过载|敌方英雄恢复|对手抽/.test(String(rawStory.text || ''))
     );
-    const maxBudget = cost * 2 + (rarity === 'legendary' ? 4 : 3) + (hasDownside ? 3 : 0);
+    const maxBudget = cost * 2 + (rarity === 'legendary' ? 6 : 5) + (hasDownside ? 3 : 0);
     let atk = type === 'minion' || type === 'weapon' ? Math.max(0, Math.min(12, Number(rawStory.attack || 1))) : 0;
     let hp = type === 'minion' ? Math.max(1, Math.min(14, Number(rawStory.health || 1))) : 0;
     if (type === 'minion' && (atk + hp) > maxBudget) {
@@ -289,7 +301,7 @@
       custom_story: true
     });
     if (type === 'spell' && !card.spell) {
-      card.spell = { op: 'damage', target: 'choose', value: Math.max(1, Math.min(8, cost + 1)) };
+      card.spell = rawStory.effect || { op: 'damage', target: 'choose', value: Math.max(1, Math.min(8, cost + 1)) };
     }
     return {
       kind: 'card',
