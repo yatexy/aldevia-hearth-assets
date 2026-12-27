@@ -1,4 +1,4 @@
-/* Aldevia Hearth Cloud App Bundle (lr-reward-css) v=my6478df */
+/* Aldevia Hearth Cloud App Bundle (lr-reward-css) v=my64pn9k */
 (function(){
   if (typeof document !== 'undefined' && !document.getElementById("lr-reward-css")) {
     const st = document.createElement('style');
@@ -329,6 +329,74 @@
     if (type === 'spell' && !card.spell) {
       card.spell = rawStory.effect || { op: 'damage', target: 'choose', value: Math.max(1, Math.min(8, cost + 1)) };
     }
+
+    // Hard anti-duplicate & anti-generic guard against all 470 catalog cards + existing custom cards
+    try {
+      const fullStat = MVU ? MVU.readFull() : {};
+      const customPool = Object.values((fullStat && fullStat.战斗系统 && fullStat.战斗系统.自制卡牌库) || {});
+      const allExisting = CARDS.concat(customPool).filter(Boolean);
+      const normTxt = t => String(t || '').replace(/[\s，。、；：！？""''【】（）().,;:!?]/g, '');
+      const cardSig = c => {
+        const eff = c.type === 'spell' ? (c.spell || {}) : (c.battlecry || {});
+        return [
+          c.type,
+          eff.op || '',
+          eff.target || '',
+          Number(eff.value || 0),
+          Number(eff.draw || 0),
+          Number(eff.armor || 0),
+          (Array.isArray(c.keywords) ? c.keywords.slice().sort().join(',') : '')
+        ].join('|');
+      };
+      const existingNames = new Set(allExisting.map(c => String(c.name || '').trim()));
+      const existingSigs = new Set(allExisting.map(cardSig));
+      const existingTexts = new Set(allExisting.map(c => c.type + ':' + normTxt(c.text)));
+
+      if (existingNames.has(card.name)) {
+        card.name = (card.name.slice(0, 28) + '·异纹');
+      }
+      const hasComplex = Boolean(
+        (Array.isArray(card.triggers) && card.triggers.length > 0) ||
+        card.on_attack || card.on_turn_start || card.on_turn_end || card.deathrattle || card.aura
+      );
+      const isDup = !hasComplex && (existingSigs.has(cardSig(card)) || existingTexts.has(card.type + ':' + normTxt(card.text)));
+      const isPlainArmorDraw = type === 'spell' && card.spell && card.spell.op === 'armor' && !card.spell.random_enemy_dmg && !card.spell.buff_random_friendly && !card.spell.gain_mana;
+
+      if (isDup || isPlainArmorDraw) {
+        const roll = Math.floor(rng() * 4);
+        if (type === 'spell' && card.spell) {
+          if (roll === 0) {
+            card.spell.random_enemy_dmg = 2;
+            card.text = (card.text || '').replace(/。$/, '') + '，并对一个随机敌人造成2点伤害。';
+          } else if (roll === 1) {
+            card.spell.buff_random_friendly = 2;
+            card.text = (card.text || '').replace(/。$/, '') + '，并使一个随机友方随从获得+2/+2。';
+          } else if (roll === 2) {
+            card.spell.gain_mana = 1;
+            card.text = (card.text || '').replace(/。$/, '') + '，并在本回合复原1颗法力水晶。';
+          } else {
+            card.spell.heal_self = 3;
+            card.text = (card.text || '').replace(/。$/, '') + '，并为己方英雄恢复3点生命。';
+          }
+        } else if (type === 'minion') {
+          card.keywords = Array.isArray(card.keywords) ? card.keywords.slice() : [];
+          if (roll === 0) {
+            card.on_attack = { op: 'draw', value: 1 };
+            card.text = (card.text ? card.text + ' ' : '') + '攻击时，抽一张牌。';
+          } else if (roll === 1) {
+            card.deathrattle = { op: 'damage', target: 'random_enemy', value: 2 };
+            card.text = (card.text ? card.text + ' ' : '') + '亡语：对一个随机敌人造成2点伤害。';
+          } else if (roll === 2 && !card.keywords.includes('reborn')) {
+            card.keywords.push('reborn');
+            card.text = '复生。' + (card.text || '');
+          } else {
+            card.on_turn_end = { op: 'armor', target: 'self_hero', value: 2 };
+            card.text = (card.text ? card.text + ' ' : '') + '回合结束时，获得2点护甲。';
+          }
+        }
+      }
+    } catch (_e) {}
+
     return {
       kind: 'card',
       isStoryCard: true,
@@ -372,7 +440,7 @@
   function cardArtImg(card, artBase) {
     if (!artBase || !card) return '';
     const base = artBase.endsWith('/') ? artBase : (artBase + '/');
-    const vq = 'my6478df';
+    const vq = 'my64pn9k';
     const q = vq && !vq.includes('BUILD_VER') ? ('?v=' + vq) : '';
     const primary = base + 'cards/' + card.id + '.webp' + q;
     let h = 2166136261;

@@ -1,4 +1,4 @@
-/* Aldevia Hearth Cloud App Bundle (lr-battle-css) v=my6478df */
+/* Aldevia Hearth Cloud App Bundle (lr-battle-css) v=my64pn9k */
 (function(){
   if (typeof document !== 'undefined' && !document.getElementById("lr-battle-css")) {
     const st = document.createElement('style');
@@ -363,6 +363,10 @@
       armor: clamp(effect.armor, 0, 40),
       draw: clamp(effect.draw, 0, 5),
       self_damage: clamp(effect.self_damage, 0, 20),
+      heal_self: clamp(effect.heal_self, 0, 20),
+      gain_mana: clamp(effect.gain_mana, 0, 5),
+      random_enemy_dmg: clamp(effect.random_enemy_dmg, 0, 12),
+      buff_random_friendly: clamp(effect.buff_random_friendly, 0, 6),
       enemy_heal: clamp(effect.enemy_heal, 0, 20),
       discard: clamp(effect.discard, 0, 5),
       card_id: effect.card_id ? String(effect.card_id) : '',
@@ -2791,6 +2795,28 @@
 
       if (effect.armor > 0 && effect.op !== 'armor') gainArmor(game, who, effect.armor + bonus);
       if (effect.draw > 0 && effect.op !== 'draw') draw(game, who, effect.draw);
+      if (effect.heal_self > 0 && effect.op !== 'heal') healHero(game, who, effect.heal_self + bonus);
+      if (effect.gain_mana > 0 && effect.op !== 'gain_mana') mine.mana = Math.min(cap, mine.mana + effect.gain_mana);
+      if (effect.random_enemy_dmg > 0) {
+        const pool = ['enemy_hero', ...foe.board.filter(u => u.health > 0 && !u.keywords.includes('stealth')).map(u => u.uid)];
+        const pick = pool[Math.floor(game.random() * pool.length)] || 'enemy_hero';
+        const rd = effect.random_enemy_dmg + bonus;
+        if (pick === 'enemy_hero') damageHero(game, enemy, rd);
+        else {
+          const rf = findUnit(game, pick);
+          if (rf) hitUnit(game, rf.who, rf.unit, rd, { freeze: hasFreeze });
+        }
+      }
+      if (effect.buff_random_friendly > 0 && mine.board.length > 0) {
+        const ru = mine.board[Math.floor(game.random() * mine.board.length)];
+        const bv = effect.buff_random_friendly;
+        ru.attack += bv;
+        ru.health += bv;
+        ru.maxHealth += bv;
+        ru.buffs = ru.buffs || [];
+        ru.buffs.push(`${(ctx && ctx.sourceCard && ctx.sourceCard.name) || '秘牌增益'}：+${bv}/+${bv}`);
+        pushEvent(game, { kind: 'buff', who, target: ru.uid, attack: bv, health: bv });
+      }
       if (effect.self_damage > 0) damageHero(game, who, effect.self_damage);
       if (effect.enemy_heal > 0) healHero(game, enemy, effect.enemy_heal);
       if (effect.discard > 0 && effect.op !== 'discard') discardFromHand(game, who, effect.discard);
@@ -4515,7 +4541,7 @@
   const esc = v => String(v == null ? '' : v).replace(/[&<>"']/g, c => escMap[c]);
   const fmtCardText = v => esc(v || '').replace(/战吼|亡语|嘲讽|圣盾|突袭|冲锋|吸血|剧毒|风怒|潜行|复生|扰魔|冻结|发现|回响|抉择|超杀|法术伤害|对战开始时|回合结束时|回合开始时/g, m => '<b>' + m + '</b>');
   const wait = ms => new Promise(r => setTimeout(r, ms));
-  const ASSET_VER = 'my6478df';
+  const ASSET_VER = 'my64pn9k';
   let artBaseUrl = '';
   let currentChapter = 1;
   let userAvatarUrl = '';
