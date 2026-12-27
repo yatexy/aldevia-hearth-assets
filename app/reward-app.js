@@ -1,4 +1,4 @@
-/* Aldevia Hearth Cloud App Bundle (lr-reward-css) v=my5x49xs */
+/* Aldevia Hearth Cloud App Bundle (lr-reward-css) v=my60ek3q */
 (function(){
   if (typeof document !== 'undefined' && !document.getElementById("lr-reward-css")) {
     const st = document.createElement('style');
@@ -204,11 +204,31 @@
     return `crypto-dice::${battleId}::${typeof Date !== 'undefined' ? Date.now() : 0}::${Math.random().toString(36).slice(2)}`;
   }
 
-  function rollFairChoices(battleId, chapter, tier, lockedSeed) {
-    const diceSeed = lockedSeed || makeTrueDiceSeed(battleId);
+  const SOURCE_META = {
+    battle: { kicker: '战后战利秘牌', defaultTitle: '战利秘牌四选一', focus: '' },
+    training: { kicker: '演武锻炼收获', defaultTitle: '演武锤炼 · 秘技领悟', focus: '' },
+    cultivation: { kicker: '功法修炼顿悟', defaultTitle: '潜心修炼 · 秘法突破', focus: 'spell' },
+    mentorship: { kicker: '名师指点传授', defaultTitle: '名师教导 · 心得真传', focus: '' },
+    artifact: { kicker: '神器遗物寻获', defaultTitle: '古境寻珍 · 神器入囊', focus: '' },
+    weapon: { kicker: '神兵利刃锻造', defaultTitle: '铸坊开锋 · 新兵入手', focus: 'weapon' },
+    companion: { kicker: '新伙伴并肩结缘', defaultTitle: '沿途结义 · 伙伴同行', focus: 'minion' },
+    discovery: { kicker: '旅途奇遇探索', defaultTitle: '风物奇遇 · 意外收获', focus: '' },
+    bond: { kicker: '羁绊破冰共鸣', defaultTitle: '并肩同心 · 羁绊新章', focus: '' },
+    '锻炼': { kicker: '演武锻炼收获', defaultTitle: '演武锤炼 · 秘技领悟', focus: '' },
+    '修炼': { kicker: '功法修炼顿悟', defaultTitle: '潜心修炼 · 秘法突破', focus: 'spell' },
+    '教导': { kicker: '名师指点传授', defaultTitle: '名师教导 · 心得真传', focus: '' },
+    '神器': { kicker: '神器遗物寻获', defaultTitle: '古境寻珍 · 神器入囊', focus: '' },
+    '武器': { kicker: '神兵利刃锻造', defaultTitle: '铸坊开锋 · 新兵入手', focus: 'weapon' },
+    '伙伴': { kicker: '新伙伴并肩结缘', defaultTitle: '沿途结义 · 伙伴同行', focus: 'minion' },
+    '奇遇': { kicker: '旅途奇遇探索', defaultTitle: '风物奇遇 · 意外收获', focus: '' }
+  };
+
+  function rollFairChoices(claimKey, chapter, tier, lockedSeed, focusType) {
+    const diceSeed = lockedSeed || makeTrueDiceSeed(claimKey);
     const rng = seeded(`${diceSeed}::ch${chapter}::${tier}`);
     const ch = Math.max(1, Math.min(8, Number(chapter) || 1));
     const t = ['normal', 'elite', 'boss'].includes(tier) ? tier : 'normal';
+    const focus = ['minion', 'spell', 'weapon', 'hero'].includes(focusType) ? focusType : '';
     // Rarity thresholds (1-100): Legendary strictly 5% (normal) / 8% (elite) / 10% (boss)
     const cut = t === 'boss'
       ? { common: 25, rare: 60, epic: 90 }
@@ -223,8 +243,14 @@
       const isRegional = poolRoll <= 60;
       const rarityRoll = Math.floor(rng() * 100) + 1;
       const rarity = rarityRoll > cut.epic ? 'legendary' : rarityRoll > cut.rare ? 'epic' : rarityRoll > cut.common ? 'rare' : 'common';
+      const applyFocus = Boolean(focus && (slot < 2 || rng() < 0.5));
 
-      let pool = DRAFTABLE.filter(c => !usedIds.has(c.id) && c.rarity === rarity && (isRegional ? (c.pool === 'regional' && Number(c.chapter) === ch) : c.pool === 'universal'));
+      let pool = applyFocus
+        ? DRAFTABLE.filter(c => !usedIds.has(c.id) && c.type === focus && c.rarity === rarity && (isRegional ? Number(c.chapter) === ch : true))
+        : [];
+      if (!pool.length && applyFocus) pool = DRAFTABLE.filter(c => !usedIds.has(c.id) && c.type === focus && c.rarity === rarity);
+      if (!pool.length && applyFocus) pool = DRAFTABLE.filter(c => !usedIds.has(c.id) && c.type === focus);
+      if (!pool.length) pool = DRAFTABLE.filter(c => !usedIds.has(c.id) && c.rarity === rarity && (isRegional ? (c.pool === 'regional' && Number(c.chapter) === ch) : c.pool === 'universal'));
       if (!pool.length) pool = DRAFTABLE.filter(c => !usedIds.has(c.id) && c.rarity === rarity && (isRegional ? Number(c.chapter) === ch : true));
       if (!pool.length) pool = DRAFTABLE.filter(c => !usedIds.has(c.id) && c.rarity === rarity);
       if (!pool.length) pool = DRAFTABLE.filter(c => !usedIds.has(c.id));
@@ -381,7 +407,11 @@
     const chapter = Math.max(1, Math.min(8, Number((full && full.旅程 && full.旅程.篇章) || 1)));
     const pending = s && s.收藏奖励待确认;
     const fromMsg = parseRewardFromMessage();
-    const reward = (pending && pending.battle_id) ? pending : (fromMsg && fromMsg.battle_id ? fromMsg : null);
+    const pickObj = o => (o && (o.battle_id || o.reward_id || o.event_id)) ? o : null;
+    const reward = pickObj(pending) || pickObj(fromMsg) || null;
+    if (reward && !reward.battle_id) {
+      reward.battle_id = String(reward.reward_id || reward.event_id || ('ev_' + Date.now().toString(36)));
+    }
     return { state: s, chapter, reward };
   }
 
@@ -391,41 +421,110 @@
   function render() {
     const { state, chapter, reward } = readReward();
     if (!reward) {
-      root.innerHTML = '<section class="lrr-frame lrr-done"><p class="lrr-err">当前未检测到待领取的战斗秘牌奖励。</p></section>';
+      root.innerHTML = '<section class="lrr-frame lrr-done"><p class="lrr-err">当前未检测到待领取的秘牌奖励。</p></section>';
       return;
     }
-    const already = state && state.已领取奖励 && state.已领取奖励[reward.battle_id];
+    const claimKey = reward.battle_id;
+    const already = state && state.已领取奖励 && state.已领取奖励[claimKey];
     if (already) {
       root.innerHTML = `<section class="lrr-frame lrr-done"><span class="lrr-kicker">永久牌库已静默更新</span><h2>已收录《${esc(already.choice_name || already.choice_id || '已选秘牌')}》</h2><p class="lrr-desc">已直接写入 MVU 永久变量（无需发送消息），可随时展开状态栏「誓约牌库」将其编入30张套牌。</p></section>`;
       return;
     }
 
+    const srcKey = String(reward.source || reward.channel || 'battle').trim();
+    const srcMeta = SOURCE_META[srcKey] || SOURCE_META.battle;
+    const focusType = String(reward.focus || srcMeta.focus || '').trim();
     const tier = reward.tier || (state && state.最近战果 && state.最近战果.tier) || 'normal';
     const ch = Number(reward.chapter || chapter || 1);
     const artBase = String((state && state.图床前缀) || 'https://testingcf.jsdelivr.net/gh/yatexy/aldevia-hearth-assets@main/').trim();
     const rolledSeeds = (state && state.已掷战利骰) || {};
-    let lockedSeed = rolledSeeds[reward.battle_id];
+    let lockedSeed = rolledSeeds[claimKey];
     if (!lockedSeed) {
-      lockedSeed = makeTrueDiceSeed(reward.battle_id);
+      lockedSeed = makeTrueDiceSeed(claimKey);
       if (MVU) {
         MVU.update(s => {
           s.已掷战利骰 = s.已掷战利骰 || {};
-          if (!s.已掷战利骰[reward.battle_id]) s.已掷战利骰[reward.battle_id] = lockedSeed;
+          if (!s.已掷战利骰[claimKey]) s.已掷战利骰[claimKey] = lockedSeed;
         });
       }
     }
-    const fair = rollFairChoices(reward.battle_id, ch, tier, lockedSeed);
+
+    const rawStory = reward.story_card || reward.custom_card || null;
+    const storyChoice = buildStoryCardChoice(rawStory, claimKey, ch, tier, lockedSeed);
+    const isGrantMode = reward.mode === 'grant' || (Array.isArray(reward.grant_ids) && reward.grant_ids.length > 0);
+
+    if (isGrantMode) {
+      const granted = [];
+      (Array.isArray(reward.grant_ids) ? reward.grant_ids : []).forEach(id => {
+        const card = CARD_BY_ID[id];
+        if (!card) return;
+        granted.push({
+          kind: 'card',
+          isStoryCard: false,
+          card_id: card.id,
+          count: 1,
+          card,
+          name: card.name,
+          text: card.text || '',
+          flavor: card.flavor || '',
+          rarity: card.rarity || 'rare',
+          cost: card.cost,
+          stats: card.type === 'minion' ? `${card.attack}/${card.health}` : card.type === 'weapon' ? `武器 ${card.attack}/${card.durability}` : card.type === 'hero' ? `英雄 +${card.armor || 5}甲` : '法术',
+          poolRoll: 100,
+          rarityRoll: 100,
+          poolLabel: srcMeta.kicker
+        });
+      });
+      if (storyChoice) {
+        storyChoice.poolLabel = '✦ ' + srcMeta.kicker;
+        granted.push(storyChoice);
+      }
+      if (granted.length) {
+        root.innerHTML = `<section class="lrr-frame">
+          <div class="lrr-head">
+            <div>
+              <span class="lrr-kicker">百日巡礼 · ${esc(srcMeta.kicker)}</span>
+              <h2>${esc(reward.title || srcMeta.defaultTitle)}</h2>
+            </div>
+            <span class="lrr-dice-pill is-gold">奇遇直赠 · 共 ${granted.length} 张秘牌</span>
+          </div>
+          <section class="lrr-grid">
+            ${granted.map(c => `<div class="lrr-card r-${esc(c.rarity)}${c.isStoryCard ? ' is-story-slot' : ''}" style="cursor:default">
+              <span class="lrr-cost-badge">${c.cost}</span>
+              <span class="lrr-pool-tag${c.isStoryCard ? ' is-story' : ''}">${esc(c.poolLabel)}</span>
+              <div class="lrr-art-win">${cardArtImg(c.card, artBase)}</div>
+              <div class="lrr-body">
+                <span class="lrr-rarity">${esc(RARITY_LABEL[c.rarity] || '稀有')} · ${esc(c.stats)}</span>
+                <strong>${esc(c.name)}</strong>
+                <small>${esc(c.text)}</small>
+                ${c.flavor ? `<span class="lrr-flavor">${esc(c.flavor)}</span>` : ''}
+              </div>
+            </div>`).join('')}
+          </section>
+          <div class="lrr-confirm-bar">
+            <div class="lrr-confirm-info">获得 <b>${granted.map(c => '《' + esc(c.name) + '》').join('、')}</b>。确认后将直接静默收入 MVU 永久牌库。</div>
+            <div class="lrr-confirm-btns">
+              <button type="button" class="lrr-btn is-primary" data-grant-all>确认收入永久牌库</button>
+            </div>
+          </div>
+        </section>`;
+        const gBtn = root.querySelector('[data-grant-all]');
+        if (gBtn) gBtn.onclick = () => claimMany(reward, granted);
+        return;
+      }
+    }
+
+    const fair = rollFairChoices(claimKey, ch, tier, lockedSeed, focusType);
     const choices = fair.rolled.slice();
-    const storyChoice = buildStoryCardChoice(reward.story_card, reward.battle_id, ch, tier, lockedSeed);
     if (storyChoice) choices.push(storyChoice);
-    const tierZh = tier === 'boss' ? '灾厄首领（金卡10% / 自制金20%）' : tier === 'elite' ? '精锐强敌（金卡8% / 自制金8%）' : '寻常敌手（金卡5% / 自制金3%）';
+    const tierZh = tier === 'boss' ? '高阶机缘（金卡10% / 新铸金20%）' : tier === 'elite' ? '精锐机缘（金卡8% / 新铸金8%）' : '寻常机缘（金卡5% / 新铸金3%）';
     const picked = pendingIdx >= 0 && pendingIdx < choices.length ? choices[pendingIdx] : null;
 
     root.innerHTML = `<section class="lrr-frame">
       <div class="lrr-head">
         <div>
-          <span class="lrr-kicker">百日巡礼 · 绝对公正命运骰${storyChoice ? ' + 剧情自制秘牌' : ''}</span>
-          <h2>${esc(reward.title || (storyChoice ? '战利秘牌四选一（含1张剧情自制卡）' : '战利秘牌三选一'))}</h2>
+          <span class="lrr-kicker">百日巡礼 · ${esc(srcMeta.kicker)}${storyChoice ? ' + 剧情新铸秘牌' : ''}</span>
+          <h2>${esc(reward.title || (storyChoice ? `${srcMeta.defaultTitle}（四选一）` : `${srcMeta.defaultTitle}（三选一）`))}</h2>
         </div>
         <span class="lrr-dice-pill">常规槽：第${CHAPTER_ZH[ch - 1]}篇特产 60% / 通用 40% · ${tierZh}</span>
       </div>
@@ -475,25 +574,28 @@
     if (confirmBtn && picked) confirmBtn.onclick = () => claim(reward, picked);
   }
 
-  async function claim(reward, choice) {
-    if (busy || !choice) return;
+  async function claimMany(reward, list) {
+    if (busy || !Array.isArray(list) || !list.length) return;
     busy = true;
     try {
+      const names = list.map(c => c.name).join('、');
       if (MVU) {
         await MVU.update(s => {
           s.已领取奖励 = s.已领取奖励 || {};
           if (s.已领取奖励[reward.battle_id]) return;
           s.卡牌收藏 = s.卡牌收藏 || {};
-          if (choice.isStoryCard && choice.card) {
-            s.自制卡牌库 = s.自制卡牌库 || {};
-            s.自制卡牌库[choice.card_id] = choice.card;
-          }
-          s.卡牌收藏[choice.card_id] = Math.min(99, Number(s.卡牌收藏[choice.card_id] || 0) + choice.count);
+          list.forEach(choice => {
+            if (choice.isStoryCard && choice.card) {
+              s.自制卡牌库 = s.自制卡牌库 || {};
+              s.自制卡牌库[choice.card_id] = choice.card;
+            }
+            s.卡牌收藏[choice.card_id] = Math.min(99, Number(s.卡牌收藏[choice.card_id] || 0) + (choice.count || 1));
+          });
           s.已领取奖励[reward.battle_id] = {
-            choice_id: choice.card_id,
-            choice_name: choice.name,
-            pool_roll: choice.poolRoll,
-            rarity_roll: choice.rarityRoll,
+            choice_id: list.map(c => c.card_id).join(','),
+            choice_name: names,
+            pool_roll: 100,
+            rarity_roll: list[0].rarityRoll || 100,
             claimed_at: typeof Date !== 'undefined' ? new Date().toISOString() : ''
           };
           s.收藏奖励待确认 = {};
@@ -501,11 +603,15 @@
         await MVU.flush();
       }
       pendingIdx = -1;
-      root.innerHTML = `<section class="lrr-frame lrr-done"><span class="lrr-kicker">永久牌库已静默更新</span><h2>已收录《${esc(choice.name)}》</h2><p class="lrr-desc">已直接写入 MVU 永久变量（无需发送消息），可随时展开状态栏「誓约牌库」将其编入30张出战套牌。</p></section>`;
+      root.innerHTML = `<section class="lrr-frame lrr-done"><span class="lrr-kicker">永久牌库已静默更新</span><h2>已收录《${esc(names)}》</h2><p class="lrr-desc">已直接写入 MVU 永久变量（无需发送消息），可随时展开状态栏「誓约牌库」将其编入30张出战套牌。</p></section>`;
     } catch (err) {
       busy = false;
       root.innerHTML = `<section class="lrr-frame lrr-done"><p class="lrr-err">收录失败：${esc(err.message)}</p></section>`;
     }
+  }
+
+  async function claim(reward, choice) {
+    return claimMany(reward, [choice]);
   }
 
   try {
