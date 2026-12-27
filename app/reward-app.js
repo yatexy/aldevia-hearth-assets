@@ -1,4 +1,4 @@
-/* Aldevia Hearth Cloud App Bundle (lr-reward-css) v=my5lmwa4 */
+/* Aldevia Hearth Cloud App Bundle (lr-reward-css) v=my5x49xs */
 (function(){
   if (typeof document !== 'undefined' && !document.getElementById("lr-reward-css")) {
     const st = document.createElement('style');
@@ -311,7 +311,7 @@
       card,
       name: card.name,
       text: card.text || '',
-      flavor: card.flavor || '“这一刻的羁绊与锋芒，被誓印铭刻成了独一无二的秘牌。”',
+      flavor: card.flavor || '“这一刻并肩出剑的锋芒，被铭刻成了独一无二的秘牌。”',
       rarity,
       cost,
       stats: type === 'minion' ? `${atk}/${hp}` : type === 'weapon' ? `武器 ${atk}/${dur}` : type === 'hero' ? `英雄 +${card.armor || 5}甲` : '法术',

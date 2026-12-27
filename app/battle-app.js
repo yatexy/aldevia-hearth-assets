@@ -1,4 +1,4 @@
-/* Aldevia Hearth Cloud App Bundle (lr-battle-css) v=my5lmwa4 */
+/* Aldevia Hearth Cloud App Bundle (lr-battle-css) v=my5x49xs */
 (function(){
   if (typeof document !== 'undefined' && !document.getElementById("lr-battle-css")) {
     const st = document.createElement('style');
@@ -4455,7 +4455,7 @@
   const esc = v => String(v == null ? '' : v).replace(/[&<>"']/g, c => escMap[c]);
   const fmtCardText = v => esc(v || '').replace(/战吼|亡语|嘲讽|圣盾|突袭|冲锋|吸血|剧毒|风怒|潜行|复生|扰魔|冻结|发现|回响|抉择|超杀|法术伤害|对战开始时|回合结束时|回合开始时/g, m => '<b>' + m + '</b>');
   const wait = ms => new Promise(r => setTimeout(r, ms));
-  const ASSET_VER = 'my5lmwa4';
+  const ASSET_VER = 'my5x49xs';
   let artBaseUrl = '';
   let currentChapter = 1;
   let userAvatarUrl = '';
@@ -5642,7 +5642,7 @@
       </section>
 
       <footer class="hs-hero-zone is-bottom">
-        ${game.player.weapon ? weaponHtml(game.player.weapon, true) : `<div class="hs-side-medal" data-medal-bond><b>Lv.${hp.level || 1}</b><span>同命誓印</span></div>`}
+        ${game.player.weapon ? weaponHtml(game.player.weapon, true) : `<div class="hs-side-medal" data-medal-bond><b>Lv.${hp.level || 1}</b><span>二人合击</span></div>`}
         <div class="hs-portrait-btn is-player" data-player-hero>
           ${frameUrl('aaa_hero_arch.webp') ? `<img class="hs-hero-frame-img" src="${esc(frameUrl('aaa_hero_arch.webp'))}" alt="" onerror="this.style.display='none'">` : ''}
           <div class="hs-portrait-art">${HERO_ART.player || ''}${playerPortraitImg}</div>
@@ -6247,7 +6247,7 @@
     if (bondMedal) {
       bondMedal.onmouseenter = () => {
         const hp = game.player.heroPower;
-        showInspector(bondMedal, `<div class="hs-hc-head"><span class="hs-hc-title">百日同命誓印</span><span class="hs-hc-meta">共鸣 Lv.${hp.level || 1}</span></div><div class="hs-hc-desc">与绯涅的关系阶段每突破一阶，战场上的【誓火共鸣】英雄技能都会同步蜕变增强。</div><div class="hs-hc-kws"><div class="hs-hc-kw"><b>【当前技能】</b>${esc(hp.name)}：${esc(hp.desc)}</div></div>`);
+        showInspector(bondMedal, `<div class="hs-hc-head"><span class="hs-hc-title">双冠 · 二人合击</span><span class="hs-hc-meta">默契 Lv.${hp.level || 1}</span></div><div class="hs-hc-desc">与绯涅的关系阶段每突破一阶，两人在战场上的【二人合击】配合都会随之蜕变增强。</div><div class="hs-hc-kws"><div class="hs-hc-kw"><b>【当前合击】</b>${esc(hp.name)}：${esc(hp.desc)}</div></div>`);
       };
       bondMedal.onmouseleave = hideInspector;
     }
