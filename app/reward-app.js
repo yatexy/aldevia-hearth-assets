@@ -1,4 +1,4 @@
-/* Aldevia Hearth Cloud App Bundle (lr-reward-css) v=my6mld90 */
+/* Aldevia Hearth Cloud App Bundle (lr-reward-css) v=my6z74i8 */
 (function(){
   if (typeof document !== 'undefined' && !document.getElementById("lr-reward-css")) {
     const st = document.createElement('style');
@@ -441,7 +441,7 @@
   function cardArtImg(card, artBase) {
     if (!artBase || !card) return '';
     const base = artBase.endsWith('/') ? artBase : (artBase + '/');
-    const vq = 'my6mld90';
+    const vq = 'my6z74i8';
     const q = vq && !vq.includes('BUILD_VER') ? ('?v=' + vq) : '';
     const primary = base + 'cards/' + card.id + '.webp' + q;
     let h = 2166136261;
