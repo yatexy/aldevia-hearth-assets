@@ -1,12 +1,12 @@
-/* Aldevia Hearth Cloud App Bundle (lr-status-css) v=my6zot3v */
+/* Aldevia Hearth Cloud App Bundle (lr-status-css) v=my70mtzv */
 (function(){
   if (typeof document !== 'undefined' && !document.getElementById("lr-status-css")) {
     const st = document.createElement('style');
     st.id = "lr-status-css";
-    st.textContent = ":root{color-scheme:dark}\n.lr-shell{--bg:#130e14;--surface:#1c141d;--panel:#241923;--ink:#f5ebe2;--muted:#b9a4a8;--line:#5b404a;--wine:#9c2f47;--crimson:#c93b54;--gold:#dfb56b;--gold-soft:rgba(223,181,107,.28);--cyan:#56b7c8;box-sizing:border-box;width:100%;max-width:790px;margin:.6rem auto;color:var(--ink);font-family:\"Noto Serif SC\",\"Source Han Serif SC\",\"Songti SC\",Georgia,serif}\n.lr-shell *{box-sizing:border-box}\n.lr-hud{position:relative;padding:clamp(.9rem,2.6vw,1.25rem);border:1px solid rgba(223,181,107,.42);background:radial-gradient(ellipse at 12% 0%,rgba(168,42,68,.26),transparent 48%),radial-gradient(ellipse at 92% 100%,rgba(223,181,107,.14),transparent 44%),linear-gradient(165deg,#1d131e 0%,#120c14 100%);box-shadow:inset 0 0 0 1px rgba(223,181,107,.12),0 14px 36px rgba(0,0,0,.48);clip-path:polygon(12px 0,calc(100% - 12px) 0,100% 12px,100% calc(100% - 12px),calc(100% - 12px) 100%,12px 100%,0 calc(100% - 12px),0 12px)}\n.lr-corner{position:absolute;color:rgba(223,181,107,.55);pointer-events:none;z-index:2}\n.lr-corner.tl{top:5px;left:5px}.lr-corner.tr{top:5px;right:5px}.lr-corner.bl{bottom:5px;left:5px}.lr-corner.br{bottom:5px;right:5px}\n.lr-head{position:relative;display:flex;align-items:center;justify-content:space-between;gap:.9rem;flex-wrap:wrap;padding:.72rem .88rem;margin:-.2rem -.15rem .15rem;border-radius:10px;border:1px solid rgba(223,181,107,.32);background:linear-gradient(105deg,rgba(24,13,22,.92) 0%,rgba(24,13,22,.68) 54%,rgba(22,12,20,.9) 100%);background-size:cover;background-position:center;box-shadow:inset 0 0 24px rgba(10,6,14,.68),0 6px 18px rgba(0,0,0,.35);overflow:hidden}\n.lr-brand{position:relative;z-index:2;display:flex;align-items:center;gap:.72rem;min-width:0}\n.lr-emblem{width:44px;height:44px;flex:none;display:grid;place-items:center;border:1px solid rgba(223,181,107,.55);background:radial-gradient(circle,rgba(168,42,68,.42),#18101a);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);box-shadow:0 0 14px rgba(201,59,84,.32)}\n.lr-kicker{display:block;font-size:.66rem;color:#f3cb84;letter-spacing:.18em;text-shadow:0 1px 4px rgba(0,0,0,.85)}\n.lr-head h2{margin:.12rem 0 0;font-size:clamp(1.1rem,3.6vw,1.44rem);letter-spacing:.11em;color:#fff5e6;font-weight:700;text-shadow:0 2px 8px rgba(0,0,0,.88)}\n.lr-dial-wrap{position:relative;z-index:2;display:flex;align-items:center;gap:.65rem;padding:.25rem .45rem;border-radius:999px;background:rgba(16,10,18,.62);border:1px solid rgba(223,181,107,.24);backdrop-filter:blur(4px)}\n.lr-dial{position:relative;width:52px;height:52px;flex:none}\n.lr-dial-num{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-variant-numeric:tabular-nums;line-height:1}\n.lr-dial-num b{font-size:.94rem;color:#ffeac2}\n.lr-dial-num small{font-size:.55rem;color:var(--muted);margin-top:1px}\n.lr-dial-meta{display:flex;flex-direction:column;align-items:flex-end;gap:.2rem;padding-right:.28rem}\n.lr-seal{border:1px solid var(--gold);color:#ffdf9c;background:rgba(223,181,107,.14);padding:.18rem .58rem;font-size:.7rem;letter-spacing:.08em;clip-path:polygon(6px 0,100% 0,calc(100% - 6px) 100%,0 100%);white-space:nowrap}\n.lr-dial-meta em{font-style:normal;font-size:.64rem;color:#e0ced0;font-variant-numeric:tabular-nums}\n.lr-primary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.58rem;margin:.78rem 0 .68rem}\n.lr-cell{min-width:0;padding:.54rem .64rem;border-radius:8px;border:1px solid rgba(223,181,107,.22);background:linear-gradient(180deg,rgba(40,26,38,.84),rgba(22,15,24,.9));box-shadow:inset 0 1px 0 rgba(255,235,195,.07);transition:border-color .16s ease,transform .16s ease}\n.lr-cell:hover{border-color:rgba(223,181,107,.5);transform:translateY(-1px)}\n.lr-cell small{display:block;font-size:.64rem;color:#c9b2b6;letter-spacing:.1em}\n.lr-cell strong{display:block;margin:.18rem 0 .14rem;font-size:.92rem;color:#fff3e4;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}\n.lr-cell em{display:block;font-style:normal;font-size:.63rem;color:#e9c37a;overflow-wrap:anywhere}\n.lr-track{height:5px;margin-top:.34rem;border-radius:999px;background:#35252d;overflow:hidden}\n.lr-track i{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,var(--crimson),var(--gold));transition:width .35s ease}\n.lr-oath-banner{display:flex;align-items:center;gap:.75rem;padding:.52rem .75rem;border-radius:10px;border:1px solid rgba(201,59,84,.42);border-left:3.5px solid var(--crimson);background:linear-gradient(95deg,rgba(156,47,71,.24),rgba(30,20,30,.78) 60%,rgba(22,15,24,.88));margin-bottom:.65rem;box-shadow:inset 0 0 18px rgba(156,47,71,.12)}\n.lr-feine-badge{appearance:none;padding:0;width:54px;height:54px;flex:none;border-radius:50%;overflow:hidden;border:2px solid #e6ba6e;background:#24141d;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.55),0 0 14px rgba(201,59,84,.36);transition:transform .16s cubic-bezier(.22,1,.36,1),box-shadow .16s ease}\n.lr-feine-badge:hover{transform:scale(1.07) rotate(-2deg);box-shadow:0 6px 16px rgba(0,0,0,.62),0 0 18px rgba(235,180,96,.52)}\n.lr-feine-badge img{width:100%;height:100%;object-fit:cover;display:block}\n.lr-oath-copy{min-width:0;flex:1}\n.lr-oath-label{display:inline-flex;align-items:center;gap:.28rem;font-size:.68rem;color:#f5b7c3;letter-spacing:.08em;margin-bottom:.16rem}\n.lr-oath-label b{color:#ffe09a;font-weight:700}\n.lr-oath-banner p{margin:0;font-size:.8rem;color:#faead2;line-height:1.48;font-style:italic}\n.lr-secondary{display:flex;flex-wrap:wrap;gap:.35rem .95rem;font-size:.74rem;color:var(--muted);padding:.46rem .62rem;border-radius:8px;background:rgba(22,15,24,.66);border:1px solid rgba(91,64,74,.48)}\n.lr-secondary b{color:#f9ece0;font-weight:600}\n.lr-threat-hot{color:#f5c787!important}.lr-threat-danger{color:#ff94a3!important}\n.lr-party-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.48rem;margin-top:.62rem}\n.lr-member{min-width:0;padding:.44rem .54rem;border-radius:7px;border:1px solid rgba(91,64,74,.65);background:linear-gradient(180deg,rgba(32,22,33,.88),rgba(20,14,22,.9));font-size:.7rem}\n.lr-member.m-user{border-left:3px solid var(--gold)}\n.lr-member.m-feine{border-left:3px solid var(--crimson)}\n.lr-member.m-cecilia{border-left:3px solid #96b0c8}\n.lr-member.m-mirsha{border-left:3px solid #7fc39c}\n.lr-member strong{display:block;color:#faebd6;font-size:.73rem}\n.lr-member span{display:block;color:#c9b4b8;font-size:.66rem;margin-top:.12rem;overflow-wrap:anywhere;line-height:1.35}\n.lr-search-bar{display:flex;align-items:center;gap:.4rem;flex-wrap:wrap;margin-bottom:.5rem}\n.lr-search-input{flex:1;min-width:165px;padding:.34rem .62rem;border-radius:7px;border:1px solid rgba(223,181,107,.38);background:#171019;color:#fff4e6;font:inherit;font-size:.74rem}\n.lr-search-input:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 2px rgba(223,181,107,.18)}\n.lr-search-meta{font-size:.68rem;color:#d6c0c4;white-space:nowrap}\n.lr-manual{margin-top:.55rem;border:1px solid var(--gold-soft);background:linear-gradient(180deg,#1a121b,#130e14);overflow:hidden}\n.lr-manual>summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:.75rem;min-height:46px;padding:.7rem .95rem;color:var(--gold);user-select:none}\n.lr-manual>summary::-webkit-details-marker{display:none}\n.lr-manual-title{display:inline-flex;align-items:center;gap:.45rem;font-size:.86rem;letter-spacing:.08em;font-weight:600}\n.lr-manual>summary small{color:var(--muted);font-size:.68rem}\n.lr-tabs{display:flex;gap:.4rem;padding:.55rem .8rem;border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow-x:auto}\n.lr-tabs button{appearance:none;border:1px solid transparent;background:transparent;color:var(--muted);padding:.4rem .82rem;min-height:36px;font:inherit;font-size:.78rem;cursor:pointer;white-space:nowrap}\n.lr-tabs button[aria-selected=\"true\"]{border-color:var(--gold);color:var(--gold);background:rgba(223,181,107,.1);clip-path:polygon(6px 0,100% 0,calc(100% - 6px) 100%,0 100%)}\n.lr-panel{padding:.85rem;max-height:560px;overflow:auto}\n.lr-chapter{margin:0 0 .85rem}\n.lr-chapter h3{margin:0 0 .42rem;font-size:.8rem;color:var(--gold);letter-spacing:.08em;border-bottom:1px solid rgba(223,181,107,.2);padding-bottom:.22rem}\n.lr-sites{display:grid;grid-template-columns:repeat(auto-fit,minmax(142px,1fr));gap:.38rem}\n.lr-site{border-left:3px solid #49363d;background:var(--panel);padding:.42rem .55rem;font-size:.72rem;overflow-wrap:anywhere}\n.lr-site.is-done{border-color:#689f7c}.lr-site.is-current{border-color:var(--gold);background:#2e2026}\n.lr-site em{display:block;color:var(--muted);font-style:normal;font-size:.64rem;margin-top:.12rem}\n.lr-verse-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:.55rem}\n.lr-verse-card{position:relative;min-width:0;border:1px solid rgba(223,181,107,.28);padding:.62rem .7rem;background:linear-gradient(135deg,rgba(156,47,71,.14),rgba(33,24,32,.78))}\n.lr-verse-place{display:block;color:var(--muted);font-size:.65rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}\n.lr-verse{display:block;margin-top:.22rem;color:var(--gold);font-size:1.02rem;letter-spacing:.18em;font-weight:600}\n.lr-verse-note,.lr-empty{margin:0 0 .7rem;color:var(--muted);font-size:.75rem;line-height:1.6}\n.lr-deck-bar{display:flex;justify-content:space-between;align-items:center;gap:.5rem;flex-wrap:wrap;margin-bottom:.65rem;padding-bottom:.55rem;border-bottom:1px solid rgba(91,64,74,.6)}\n.lr-deck-count{font-size:.84rem;color:var(--gold);font-weight:700;font-variant-numeric:tabular-nums}\n.lr-deck-btns{display:flex;gap:.35rem;flex-wrap:wrap}\n.lr-mini-btn{appearance:none;border:1px solid var(--gold-soft);background:#251a24;color:var(--ink);font:inherit;font-size:.72rem;padding:.3rem .62rem;cursor:pointer;min-height:30px}\n.lr-mini-btn:hover:not([disabled]){border-color:var(--gold)}\n.lr-mini-btn.is-primary{border-color:var(--gold);background:linear-gradient(180deg,#9b354b,#6d2133);color:#fff5e6}\n.lr-mini-btn[disabled]{opacity:.45;cursor:not-allowed}\n.lr-curve{display:flex;align-items:flex-end;gap:5px;height:40px;margin:.35rem 0 .65rem;padding:.25rem .4rem;background:rgba(20,14,20,.7);border:1px solid rgba(91,64,74,.5)}\n.lr-curve-col{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;font-size:.58rem;color:var(--muted);font-variant-numeric:tabular-nums}\n.lr-curve-fill{width:100%;max-width:22px;background:linear-gradient(180deg,#67cde0,#2f7f91);min-height:2px}\n.lr-filter-row{display:flex;gap:.3rem;flex-wrap:wrap;margin-bottom:.6rem}\n.lr-filter-btn{appearance:none;border:1px solid rgba(91,64,74,.75);background:#1f161f;color:var(--muted);font:inherit;font-size:.69rem;padding:.22rem .52rem;cursor:pointer}\n.lr-filter-btn.is-active{border-color:var(--gold);color:var(--gold);background:rgba(223,181,107,.12)}\n.lr-card-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:.42rem}\n.lr-card-row{display:flex;justify-content:space-between;align-items:center;gap:.45rem;padding:.45rem .55rem;border:1px solid rgba(91,64,74,.7);background:var(--panel);font-size:.72rem}\n.lr-card-row.is-in-deck{border-color:var(--gold-soft);background:linear-gradient(90deg,rgba(223,181,107,.08),var(--panel))}\n.lr-card-info{min-width:0;flex:1}\n.lr-card-info strong{display:block;color:#f6e6cc;font-size:.75rem}\n.lr-card-info small{display:block;color:var(--muted);font-size:.64rem;line-height:1.35;margin-top:.1rem}\n.lr-card-ctrl{display:flex;align-items:center;gap:.25rem;flex:none;font-variant-numeric:tabular-nums}\n.lr-step-btn{width:24px;height:24px;border:1px solid var(--gold-soft);background:#1b131b;color:var(--gold);cursor:pointer;font-weight:700}\n.lr-step-btn[disabled]{opacity:.35;cursor:not-allowed}\n.lr-deck-msg{margin:.4rem 0;font-size:.72rem;color:#f5d59c}\n/* Hearthstone-style Visual Art Deckbuilder */\n.lr-hs-wrap{display:grid;grid-template-columns:1fr 228px;gap:.75rem;align-items:start}\n.lr-hs-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(122px,1fr));gap:.5rem}\n.lr-hs-card{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:204px;padding:0;border-radius:11px;overflow:hidden;border:2px solid #8a6c42;background:#161018;color:var(--ink);text-align:center;cursor:pointer;opacity:.68;filter:saturate(.76);box-shadow:0 4px 10px rgba(0,0,0,.45);transition:transform .14s ease,border-color .14s ease,box-shadow .14s ease,opacity .14s ease,filter .14s ease}\n.lr-hs-card:hover{transform:translateY(-3px);opacity:.96;filter:none;border-color:var(--gold);box-shadow:0 10px 22px rgba(0,0,0,.62)}\n.lr-hs-card.r-rare{border-color:#4b9fd4}.lr-hs-card.r-epic{border-color:#a86fd9}.lr-hs-card.r-legendary{border-color:#d8b04c}\n.lr-hs-card.is-in-deck{opacity:1;filter:none;border-color:#ffe48f;box-shadow:0 0 0 2px rgba(255,224,112,.72),0 10px 22px rgba(0,0,0,.64),inset 0 0 0 1px rgba(255,244,200,.4)}\n.lr-hs-card.is-in-deck.r-rare{border-color:#6fd2ff;box-shadow:0 0 0 2px rgba(86,194,255,.72),0 10px 22px rgba(0,0,0,.64)}\n.lr-hs-card.is-in-deck.r-epic{border-color:#dd9eff;box-shadow:0 0 0 2px rgba(204,136,255,.72),0 10px 22px rgba(0,0,0,.64)}\n.lr-hs-card.is-in-deck.r-legendary{border-color:#ffe27a;box-shadow:0 0 0 2px rgba(255,212,96,.85),0 10px 24px rgba(0,0,0,.68)}\n.lr-hs-art{position:absolute;inset:0;z-index:1;overflow:hidden;background:radial-gradient(circle at 50% 25%,#3d2738,#150e17)}\n.lr-hs-art::after{content:\"\";position:absolute;inset:0;background:radial-gradient(ellipse 96% 84% at 50% 34%,transparent 52%,rgba(12,7,16,.32) 100%)}\n.lr-hs-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 15%}\n.lr-hs-body{position:relative;z-index:2;padding:4px 5px 6px;display:flex;flex-direction:column;align-items:center}\n.lr-hs-cost{position:absolute;top:5px;left:5px;z-index:3;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:.76rem;color:#fff;background:radial-gradient(circle at 35% 30%,#78ccff,#207be0 72%,#0f3d7a);border:1.5px solid #d8eeff;box-shadow:0 2px 6px rgba(0,0,0,.75)}\n.lr-hs-own{position:absolute;top:5px;right:5px;z-index:3;font-size:.6rem;font-weight:700;padding:1px 6px;border-radius:999px;background:rgba(16,10,20,.88);color:#ffe4a8;border:1px solid rgba(223,181,107,.55)}\n.lr-hs-cname{width:100%;padding:2px 6px;border-radius:999px;font-size:.72rem;font-weight:800;color:#fffaf0;line-height:1.2;background:linear-gradient(180deg,rgba(56,36,24,.95),rgba(24,14,14,.97));border:1.2px solid #e6be70;box-shadow:0 2px 6px rgba(0,0,0,.75);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}\n.lr-hs-ctext{width:98%;margin-top:3px;padding:4px 5px;border-radius:6px;font-size:.63rem;font-weight:600;color:#fff7ea;line-height:1.3;background:rgba(16,11,18,.8);backdrop-filter:blur(3px);border:1px solid rgba(235,198,128,.42);overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;text-shadow:0 1px 2px #000}\n.lr-hs-foot{width:96%;display:flex;justify-content:space-between;align-items:center;margin-top:4px;padding:1px 6px;border-radius:999px;font-size:.6rem;font-weight:800;color:#ffebc2;background:rgba(28,17,15,.88);border:1px solid rgba(212,166,88,.55)}\n.lr-hs-sidebar{background:rgba(16,11,18,.88);border:1px solid rgba(223,181,107,.35);border-radius:10px;padding:.55rem;position:sticky;top:0}\n.lr-hs-badges{display:flex;flex-wrap:wrap;gap:4px;margin:.3rem 0 .45rem}\n.lr-hs-badge{font-size:.6rem;padding:2px 6px;border-radius:999px;background:rgba(251,191,36,.16);border:1px solid #fbbf24;color:#fde68a}\n.lr-hs-strips{display:flex;flex-direction:column;gap:3px;max-height:280px;overflow:auto;margin-top:.35rem}\n.lr-hs-strip{position:relative;display:flex;align-items:center;gap:5px;padding:3px 6px;border-radius:6px;border:1px solid rgba(91,64,74,.75);background:linear-gradient(90deg,#251923,#1a121a);color:#f5e9db;font-size:.68rem;cursor:pointer;text-align:left}\n.lr-hs-strip:hover{border-color:#ff7b8a;background:#361922}\n.lr-hs-strip-cost{width:19px;height:19px;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:.66rem;background:#1e6fd9;color:#fff;flex:none}\n.lr-hs-strip-name{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}\n.lr-hs-strip-cnt{font-size:.64rem;font-weight:800;color:#fbbf24;flex:none}\n.lr-map3d-wrap{position:relative;width:100%;height:480px;border-radius:10px;overflow:hidden;border:1px solid rgba(223,181,107,.38);background:radial-gradient(circle at 50% 45%,#10253a 0%,#08121f 100%);user-select:none}\n.lr-map3d-wrap.is-tall{height:76vh;min-height:540px}\n.lr-map3d-canvas{width:100%;height:100%;display:block;touch-action:none;cursor:grab}\n.lr-map3d-canvas:active{cursor:grabbing}\n.lr-map3d-labels{position:absolute;inset:0;pointer-events:none;overflow:hidden}\n.lr-map3d-pin{position:absolute;left:0;top:0;transform:translate(-50%,-100%);pointer-events:auto;cursor:pointer;white-space:nowrap;padding:2px 7px;border-radius:999px;font-size:.64rem;font-weight:700;letter-spacing:.03em;color:#f7eee0;background:rgba(14,11,20,.82);border:1px solid rgba(223,181,107,.5);box-shadow:0 3px 10px rgba(0,0,0,.6);transition:transform .12s ease,border-color .12s ease,background .12s ease}\n.lr-map3d-pin:hover{border-color:#ffe89c;background:rgba(46,24,36,.95);z-index:20}\n.lr-map3d-pin.is-wonder{color:#ffebb5;border-color:rgba(245,200,96,.8);background:rgba(28,16,28,.88);font-size:.68rem}\n.lr-map3d-pin.is-done{border-color:rgba(104,218,166,.7);color:#d7fae8}\n.lr-map3d-pin.is-current{z-index:30;padding:3px 9px;font-size:.72rem;font-weight:900;color:#fff7dc;background:linear-gradient(180deg,rgba(196,46,72,.96),rgba(116,22,40,.96));border:1.5px solid #ffe488;box-shadow:0 0 16px rgba(255,204,88,.75),0 4px 12px rgba(0,0,0,.75)}\n.lr-map3d-bar{position:absolute;top:8px;left:8px;right:8px;z-index:35;display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;pointer-events:none}\n.lr-map3d-btns{display:flex;gap:5px;flex-wrap:wrap;pointer-events:auto}\n.lr-map3d-btn{appearance:none;cursor:pointer;font:inherit;font-size:.68rem;font-weight:700;padding:4px 9px;border-radius:7px;border:1px solid rgba(223,181,107,.55);background:rgba(18,13,24,.86);color:#ffebc0;backdrop-filter:blur(4px);transition:border-color .14s ease,background .14s ease}\n.lr-map3d-btn:hover{border-color:#ffe89e;background:rgba(76,32,48,.92)}\n.lr-map3d-btn.is-hi{background:linear-gradient(180deg,rgba(168,42,64,.92),rgba(98,20,36,.92));border-color:#ffe082;color:#fff6d6}\n.lr-map3d-status{pointer-events:auto;font-size:.66rem;padding:4px 9px;border-radius:7px;background:rgba(14,10,20,.82);border:1px solid rgba(223,181,107,.35);color:#e8d8c8}\n.lr-map3d-info{position:absolute;left:10px;bottom:10px;z-index:35;max-width:290px;padding:8px 11px;border-radius:9px;background:rgba(16,11,22,.92);border:1px solid rgba(223,181,107,.55);box-shadow:0 8px 24px rgba(0,0,0,.68);font-size:.72rem;line-height:1.5;color:#f3e8dc}\n.lr-map3d-info strong{display:block;color:#ffe6a0;font-size:.82rem;margin-bottom:2px}\n.lr-map3d-info small{display:block;color:#c7b4b8;font-size:.66rem}\n.lr-map3d-boot{position:absolute;inset:0;z-index:40;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;background:rgba(10,16,28,.88);color:#ffebc0;font-size:.82rem;text-align:center;padding:16px}\n.lr-map3d-hint{position:absolute;right:10px;bottom:10px;z-index:34;font-size:.62rem;padding:3px 8px;border-radius:6px;background:rgba(12,10,18,.72);color:#cbb8bc;border:1px solid rgba(223,181,107,.24);pointer-events:none}\n@media(max-width:660px){.lr-hs-wrap{grid-template-columns:1fr}}\n.lr-error{border:1px solid #9c4655;background:#321c22;color:#ffd8de;padding:.7rem;font:12px/1.5 sans-serif;margin-top:.5rem}\n.lr-shell button:focus-visible,.lr-manual>summary:focus-visible{outline:2px solid var(--gold);outline-offset:2px}\n@media(max-width:600px){.lr-primary{grid-template-columns:1fr 1fr}.lr-party-grid{grid-template-columns:1fr 1fr}.lr-head{align-items:flex-start}}\n@media(max-width:360px){.lr-sites,.lr-verse-grid,.lr-card-list{grid-template-columns:1fr}}\n@media(prefers-reduced-motion:reduce){.lr-track i{transition:none}}";
+    st.textContent = ":root{color-scheme:dark}\n.lr-desk{\n  --ink:#2b1d15;--ink-soft:#5e4637;--ink-faint:#856a57;\n  --crimson:#8f2136;--crimson-hi:#b82d47;--gold:#9e6d20;--gold-hi:#dfb56b;\n  --parchment-a:#f6edd9;--parchment-b:#eadbc0;--parchment-edge:#d5c19e;\n  --leather-a:#3b181f;--leather-b:#1f0c11;--brass:#d5a858;\n  box-sizing:border-box;width:100%;max-width:860px;margin:.6rem auto;padding:18px 14px 14px;\n  border-radius:14px;\n  background:radial-gradient(ellipse at 50% 45%,rgba(34,20,16,.55),rgba(14,8,8,.92)),#1a100d;\n  background-size:cover;background-position:center;\n  box-shadow:0 18px 44px rgba(0,0,0,.62),inset 0 0 0 1px rgba(213,168,88,.25);\n  font-family:\"Noto Serif SC\",\"Source Han Serif SC\",\"Songti SC\",Georgia,serif;color:var(--ink);\n}\n.lr-desk *{box-sizing:border-box}\n.lr-book-stage{position:relative;perspective:1800px}\n\n/* Top Silk Ribbon Bookmarks */\n.lr-ribbons{display:flex;justify-content:center;gap:5px;padding:0 18px;margin-bottom:-6px;position:relative;z-index:12;flex-wrap:wrap}\n.lr-ribbon{\n  appearance:none;border:none;cursor:pointer;position:relative;\n  display:inline-flex;align-items:center;gap:4px;\n  padding:6px 12px 10px;border-radius:7px 7px 0 0;\n  font:inherit;font-size:.73rem;font-weight:700;letter-spacing:.05em;color:#f8ebd2;\n  background:linear-gradient(180deg,#52242e,#36141c);\n  border:1px solid rgba(223,181,107,.42);border-bottom:none;\n  box-shadow:0 -2px 8px rgba(0,0,0,.38);\n  transform:translateY(4px);transition:transform .18s cubic-bezier(.22,1,.36,1),filter .18s ease,box-shadow .18s ease;\n}\n.lr-ribbon i{font-style:normal;font-size:.82rem}\n.lr-ribbon.rb-1{background:linear-gradient(180deg,#8b2236,#5b1322)}\n.lr-ribbon.rb-2{background:linear-gradient(180deg,#7c541f,#4e3310)}\n.lr-ribbon.rb-3{background:linear-gradient(180deg,#25466d,#152a45)}\n.lr-ribbon.rb-4{background:linear-gradient(180deg,#245946,#14382b)}\n.lr-ribbon.rb-5{background:linear-gradient(180deg,#593b6b,#341f42)}\n.lr-ribbon.rb-6{background:linear-gradient(180deg,#6e4324,#442713)}\n.lr-ribbon:hover{transform:translateY(0);filter:brightness(1.14)}\n.lr-ribbon[aria-selected=\"true\"]{\n  transform:translateY(-2px);z-index:15;color:#fff7e2;\n  border-color:#f6d48a;box-shadow:0 -4px 14px rgba(223,181,107,.35),0 4px 10px rgba(0,0,0,.45);\n}\n\n/* Leather Hardcover */\n.lr-book-cover{\n  position:relative;padding:10px 11px 8px;border-radius:11px;\n  background:linear-gradient(135deg,var(--leather-a) 0%,var(--leather-b) 50%,#2b1017 100%);\n  border:1.5px solid rgba(213,168,88,.58);\n  box-shadow:0 20px 42px rgba(0,0,0,.72),inset 0 0 0 2px rgba(213,168,88,.18);\n}\n.lr-clasp{position:absolute;width:18px;height:18px;border:2.5px solid var(--brass);pointer-events:none;z-index:10;opacity:.85}\n.lr-clasp.tl{top:4px;left:4px;border-right:none;border-bottom:none;border-radius:5px 0 0 0}\n.lr-clasp.tr{top:4px;right:4px;border-left:none;border-bottom:none;border-radius:0 5px 0 0}\n.lr-clasp.bl{bottom:4px;left:4px;border-right:none;border-top:none;border-radius:0 0 0 5px}\n.lr-clasp.br{bottom:4px;right:4px;border-left:none;border-top:none;border-radius:0 0 5px 0}\n\n/* Stacked Paper Block */\n.lr-paper-stack{\n  position:relative;border-radius:6px;overflow:hidden;\n  background:linear-gradient(90deg,#d8c4a0 0%,#f5ecda 2.5%,#f6eedc 47%,#dcc8a4 50%,#f6eedc 53%,#f4ead6 97.5%,#d4be98 100%);\n  box-shadow:inset 0 0 0 1px rgba(120,86,42,.38),0 4px 0 #cbb58e,0 7px 0 #b39b74,0 10px 18px rgba(0,0,0,.55);\n  min-height:515px;\n}\n.lr-spine-shadow{\n  position:absolute;top:0;bottom:0;left:50%;width:34px;transform:translateX(-50%);pointer-events:none;z-index:5;\n  background:linear-gradient(90deg,transparent 0%,rgba(66,42,20,.14) 36%,rgba(42,24,10,.34) 50%,rgba(66,42,20,.14) 64%,transparent 100%);\n}\n.lr-spread{display:grid;grid-template-columns:1fr 1fr;min-height:515px;position:relative;transform-style:preserve-3d}\n.lr-spread[hidden]{display:none!important}\n.lr-spread.lr-flip-next{animation:lrFlipNext .36s cubic-bezier(.22,1,.36,1)}\n.lr-spread.lr-flip-prev{animation:lrFlipPrev .36s cubic-bezier(.22,1,.36,1)}\n@keyframes lrFlipNext{0%{opacity:.35;transform:rotateY(-10deg) scale(.985)}100%{opacity:1;transform:none}}\n@keyframes lrFlipPrev{0%{opacity:.35;transform:rotateY(10deg) scale(.985)}100%{opacity:1;transform:none}}\n\n.lr-spread-full{display:block}\n.lr-page{position:relative;padding:16px 20px 32px;display:flex;flex-direction:column;min-width:0}\n.lr-page-left{padding-right:24px}\n.lr-page-right{padding-left:24px}\n.lr-page-full{position:relative;padding:10px 12px 28px}\n.lr-scroll-body{flex:1;max-height:445px;overflow:auto;padding-right:4px}\n.lr-scroll-body::-webkit-scrollbar{width:5px}\n.lr-scroll-body::-webkit-scrollbar-thumb{background:rgba(138,93,28,.35);border-radius:99px}\n\n.lr-folio{\n  position:absolute;left:18px;right:18px;bottom:8px;display:flex;justify-content:space-between;align-items:center;\n  font-size:.64rem;color:var(--ink-faint);border-top:1px solid rgba(138,93,28,.22);padding-top:4px;\n}\n.lr-folio em{font-style:normal;letter-spacing:.08em}\n.lr-folio-full{left:14px;right:14px;bottom:5px}\n\n.lr-pg-head{\n  display:flex;justify-content:space-between;align-items:baseline;gap:8px;\n  margin:0 0 9px;padding-bottom:5px;border-bottom:1.5px double rgba(138,93,28,.42);\n  font-size:.86rem;color:var(--crimson);letter-spacing:.08em;font-weight:800;\n}\n.lr-pg-head small{font-size:.66rem;color:var(--gold);font-weight:600;letter-spacing:.04em}\n\n/* Page 1: Emblem + Title + Dial + Primary 2x2 */\n.lr-emblem-crest{width:100%;height:78px;display:flex;align-items:center;justify-content:center;margin-bottom:4px;overflow:hidden}\n.lr-emblem-crest img{max-height:78px;max-width:100%;object-fit:contain;mix-blend-mode:multiply;opacity:.94}\n.lr-title-block{text-align:center;margin-bottom:10px}\n.lr-kicker{display:block;font-size:.64rem;color:var(--gold);letter-spacing:.18em;font-weight:700}\n.lr-title-block h2{margin:3px 0 0;font-size:1.38rem;color:var(--ink);letter-spacing:.14em;font-weight:900}\n\n.lr-dial-row{\n  display:flex;align-items:center;gap:12px;padding:8px 12px;margin-bottom:10px;\n  border-radius:9px;background:rgba(138,93,28,.09);border:1px solid rgba(138,93,28,.28);\n}\n.lr-dial{position:relative;width:58px;height:58px;flex:none}\n.lr-dial-num{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}\n.lr-dial-num b{font-size:1.05rem;color:var(--crimson);font-weight:900}\n.lr-dial-num small{font-size:.58rem;color:var(--ink-soft)}\n.lr-dial-meta{display:flex;flex-direction:column;gap:2px;min-width:0}\n.lr-seal{\n  display:inline-block;align-self:flex-start;padding:2px 9px;border-radius:4px;\n  background:var(--crimson);color:#fff6e5;font-size:.68rem;font-weight:700;letter-spacing:.08em;\n}\n.lr-dial-meta em{font-style:normal;font-size:.76rem;color:var(--ink);font-weight:700}\n.lr-dial-meta small{font-size:.66rem;color:var(--ink-soft)}\n\n.lr-primary{display:grid;grid-template-columns:1fr 1fr;gap:8px}\n.lr-cell{\n  padding:8px 10px;border-radius:7px;background:rgba(255,250,238,.66);\n  border:1px solid rgba(138,93,28,.28);box-shadow:inset 0 1px 0 rgba(255,255,255,.7);\n}\n.lr-cell small{display:block;font-size:.64rem;color:var(--ink-faint);letter-spacing:.08em}\n.lr-cell strong{display:block;margin:2px 0;font-size:.94rem;color:var(--ink);font-weight:800}\n.lr-cell em{display:block;font-style:normal;font-size:.66rem;color:var(--gold);font-weight:600}\n.lr-track{height:6px;margin-top:5px;border-radius:999px;background:rgba(138,93,28,.2);overflow:hidden}\n.lr-track i{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,var(--crimson),#d69b36);transition:width .35s ease}\n\n/* Page 2: Feine Portrait + Ledger + TOC */\n.lr-oath-banner{\n  display:flex;align-items:center;gap:11px;padding:9px 11px;margin-bottom:12px;\n  border-radius:9px;background:linear-gradient(95deg,rgba(143,33,54,.1),rgba(255,250,238,.65));\n  border:1px solid rgba(143,33,54,.32);border-left:3.5px solid var(--crimson);\n}\n.lr-feine-badge{width:54px;height:54px;flex:none;border-radius:50%;overflow:hidden;border:2px solid var(--gold);box-shadow:0 3px 10px rgba(43,29,21,.28)}\n.lr-feine-badge img{width:100%;height:100%;object-fit:cover;display:block}\n.lr-oath-copy p{margin:0;font-size:.78rem;color:var(--ink);line-height:1.5;font-style:italic}\n\n.lr-ledger{display:flex;flex-direction:column;gap:6px;margin-bottom:13px}\n.lr-ledger-row{\n  display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 10px;\n  border-radius:6px;background:rgba(255,250,238,.6);border:1px solid rgba(138,93,28,.24);font-size:.74rem;\n}\n.lr-ledger-row span{color:var(--ink-soft);flex:none}\n.lr-ledger-row b{color:var(--ink);text-align:right;font-weight:700}\n.lr-threat-hot{color:#b05a10!important}.lr-threat-danger{color:#b31d36!important}\n\n.lr-toc{display:flex;flex-direction:column;gap:5px}\n.lr-toc button{\n  appearance:none;text-align:left;cursor:pointer;font:inherit;\n  display:flex;justify-content:space-between;align-items:center;gap:8px;\n  padding:7px 10px;border-radius:6px;background:rgba(255,250,238,.58);\n  border:1px solid rgba(138,93,28,.26);transition:background .14s ease,border-color .14s ease,transform .14s ease;\n}\n.lr-toc button:hover{background:#fff8ea;border-color:var(--crimson);transform:translateX(3px)}\n.lr-toc button b{font-size:.76rem;color:var(--ink)}\n.lr-toc button small{font-size:.64rem;color:var(--ink-faint)}\n\n/* Page 3 & 4: Party & Chronicle */\n.lr-party-grid{display:flex;flex-direction:column;gap:9px}\n.lr-member{\n  padding:10px 12px;border-radius:8px;background:rgba(255,250,238,.74);\n  border:1px solid rgba(138,93,28,.28);border-left:4px solid var(--gold);\n  box-shadow:0 2px 6px rgba(43,29,21,.06);\n}\n.lr-member.m-user{border-left-color:#b88224}\n.lr-member.m-feine{border-left-color:#a8243c}\n.lr-member.m-cecilia{border-left-color:#3a6a9c}\n.lr-member.m-mirsha{border-left-color:#2f7d57}\n.lr-member strong{display:block;font-size:.82rem;color:var(--ink);margin-bottom:3px}\n.lr-member span{display:block;font-size:.73rem;color:var(--ink-soft);line-height:1.45}\n\n.lr-chapter{margin:0 0 11px}\n.lr-chapter h3{margin:0 0 5px;font-size:.76rem;color:var(--crimson);letter-spacing:.06em;border-bottom:1px dashed rgba(138,93,28,.35);padding-bottom:3px}\n.lr-sites{display:grid;grid-template-columns:1fr 1fr;gap:5px}\n.lr-site{padding:5px 7px;border-radius:5px;border-left:3px solid rgba(138,93,28,.38);background:rgba(255,250,238,.66);font-size:.71rem;color:var(--ink)}\n.lr-site.is-done{border-left-color:#2e7d52;background:rgba(226,245,232,.72)}\n.lr-site.is-current{border-left-color:var(--crimson);background:rgba(255,232,212,.92);font-weight:700;box-shadow:0 0 0 1px rgba(143,33,54,.35)}\n.lr-site em{display:block;font-style:normal;font-size:.61rem;color:var(--ink-faint);margin-top:2px}\n\n.lr-verse-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px}\n.lr-verse-card{padding:8px 10px;border-radius:7px;border:1px solid rgba(138,93,28,.32);background:rgba(255,250,238,.74)}\n.lr-verse-place{display:block;font-size:.64rem;color:var(--ink-faint)}\n.lr-verse{display:block;margin-top:2px;font-size:1rem;color:var(--crimson);letter-spacing:.16em;font-weight:800}\n.lr-verse-note,.lr-empty{margin:0 0 8px;font-size:.74rem;color:var(--ink-soft);line-height:1.6}\n\n/* Page 5 & 6: Deckbuilder Split Across Left & Right Pages */\n.lr-search-bar{display:flex;gap:5px;align-items:center;flex-wrap:wrap;margin-bottom:6px}\n.lr-search-input{flex:1;min-width:130px;padding:5px 8px;border-radius:6px;border:1px solid rgba(138,93,28,.45);background:#fffaf0;color:var(--ink);font:inherit;font-size:.72rem}\n.lr-search-meta{font-size:.64rem;color:var(--ink-soft);white-space:nowrap}\n.lr-filter-row{display:flex;gap:3px;flex-wrap:wrap;margin-bottom:5px}\n.lr-filter-btn{appearance:none;border:1px solid rgba(138,93,28,.36);background:rgba(255,250,238,.72);color:var(--ink-soft);font:inherit;font-size:.64rem;padding:2px 6px;border-radius:4px;cursor:pointer}\n.lr-filter-btn.is-active{border-color:var(--crimson);background:var(--crimson);color:#fff6e8;font-weight:700}\n.lr-mini-btn{appearance:none;border:1px solid rgba(138,93,28,.45);background:#fff8eb;color:var(--ink);font:inherit;font-size:.68rem;padding:4px 8px;border-radius:5px;cursor:pointer;font-weight:600}\n.lr-mini-btn:hover:not([disabled]){border-color:var(--crimson);background:#fff}\n.lr-mini-btn.is-primary{background:linear-gradient(180deg,#a6263e,#7a1629);color:#fff6e5;border-color:#681222}\n.lr-mini-btn[disabled]{opacity:.42;cursor:not-allowed}\n.lr-deck-msg{margin:4px 0 6px;font-size:.7rem;color:var(--crimson);font-weight:700}\n\n.lr-hs-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(108px,1fr));gap:6px;margin-top:6px}\n.lr-hs-card{\n  position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:178px;padding:0;\n  border-radius:9px;overflow:hidden;border:2px solid #8a6c42;background:#161018;color:#fff;\n  text-align:center;cursor:pointer;opacity:.68;filter:saturate(.76);\n  box-shadow:0 3px 8px rgba(43,29,21,.32);transition:transform .14s ease,opacity .14s ease,filter .14s ease;\n}\n.lr-hs-card:hover{transform:translateY(-2px);opacity:.98;filter:none;border-color:#e8ba54}\n.lr-hs-card.r-rare{border-color:#4b9fd4}.lr-hs-card.r-epic{border-color:#a86fd9}.lr-hs-card.r-legendary{border-color:#d8b04c}\n.lr-hs-card.is-in-deck{opacity:1;filter:none;border-color:#f6c84c;box-shadow:0 0 0 2px rgba(212,148,28,.75),0 6px 14px rgba(43,29,21,.45)}\n.lr-hs-art{position:absolute;inset:0;z-index:1;overflow:hidden;background:#1f1622}\n.lr-hs-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 15%}\n.lr-hs-body{position:relative;z-index:2;padding:3px 4px 5px;display:flex;flex-direction:column;align-items:center}\n.lr-hs-cost{position:absolute;top:4px;left:4px;z-index:3;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:.72rem;color:#fff;background:radial-gradient(circle at 35% 30%,#78ccff,#207be0 72%,#0f3d7a);border:1.5px solid #d8eeff}\n.lr-hs-own{position:absolute;top:4px;right:4px;z-index:3;font-size:.58rem;font-weight:700;padding:1px 5px;border-radius:999px;background:rgba(16,10,20,.88);color:#ffe4a8;border:1px solid rgba(223,181,107,.55)}\n.lr-hs-cname{width:100%;padding:2px 5px;border-radius:999px;font-size:.66rem;font-weight:800;color:#fffaf0;background:rgba(30,18,16,.94);border:1px solid #e6be70;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}\n.lr-hs-ctext{width:98%;margin-top:2px;padding:3px 4px;border-radius:5px;font-size:.59rem;color:#fff7ea;line-height:1.25;background:rgba(16,11,18,.82);overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}\n.lr-hs-foot{width:96%;display:flex;justify-content:space-between;margin-top:3px;padding:1px 5px;border-radius:999px;font-size:.58rem;font-weight:800;color:#ffebc2;background:rgba(28,17,15,.9)}\n\n.lr-deck-count{font-size:.82rem;color:var(--crimson);font-weight:800}\n.lr-deck-btns{display:flex;gap:5px;flex-wrap:wrap;margin:6px 0}\n.lr-hs-badges{display:flex;flex-wrap:wrap;gap:4px;margin:4px 0}\n.lr-hs-badge{font-size:.62rem;padding:2px 7px;border-radius:999px;background:rgba(158,109,32,.16);border:1px solid var(--gold);color:#6e4308;font-weight:700}\n.lr-curve{display:flex;align-items:flex-end;gap:4px;height:44px;margin:6px 0;padding:4px 6px;border-radius:6px;background:rgba(138,93,28,.1);border:1px solid rgba(138,93,28,.26)}\n.lr-curve-col{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;font-size:.58rem;color:var(--ink-soft)}\n.lr-curve-fill{width:100%;max-width:22px;background:linear-gradient(180deg,#2d7ea8,#194f70);border-radius:2px 2px 0 0;min-height:2px}\n.lr-hs-strips{display:flex;flex-direction:column;gap:4px;margin-top:6px}\n.lr-hs-strip{display:flex;align-items:center;gap:6px;padding:4px 8px;border-radius:6px;border:1px solid rgba(138,93,28,.34);background:rgba(255,250,238,.82);color:var(--ink);font-size:.71rem;cursor:pointer;text-align:left}\n.lr-hs-strip:hover{border-color:var(--crimson);background:#ffe9e9}\n.lr-hs-strip-cost{width:19px;height:19px;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:.66rem;background:#1e6fd9;color:#fff;flex:none}\n.lr-hs-strip-name{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}\n.lr-hs-strip-cnt{font-size:.66rem;font-weight:800;color:var(--crimson);flex:none}\n\n/* Page 11 & 12: Backpack Inventory & Clues */\n.lr-bag-grid{display:flex;flex-direction:column;gap:7px;margin-top:6px}\n.lr-bag-item{\n  padding:8px 10px;border-radius:7px;background:rgba(255,250,238,.78);\n  border:1px solid rgba(138,93,28,.32);border-left:3.5px solid var(--gold);\n}\n.lr-bag-top{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:3px}\n.lr-bag-top strong{font-size:.8rem;color:var(--ink)}\n.lr-bag-tags{display:flex;align-items:center;gap:5px;flex:none}\n.lr-bag-cat{font-size:.6rem;padding:1px 6px;border-radius:999px;background:rgba(138,93,28,.16);color:#6e4910;font-weight:700}\n.lr-bag-qty{font-size:.68rem;padding:1px 7px;border-radius:999px;background:var(--crimson);color:#fff6e5;font-weight:800;font-variant-numeric:tabular-nums}\n.lr-bag-desc{margin:0;font-size:.7rem;color:var(--ink-soft);line-height:1.48}\n\n.lr-clue-list{display:flex;flex-direction:column;gap:7px;margin-bottom:12px}\n.lr-clue-card{padding:7px 10px;border-radius:6px;background:rgba(255,250,238,.72);border:1px solid rgba(138,93,28,.28);border-left:3px solid var(--crimson);font-size:.72rem;color:var(--ink);line-height:1.48}\n.lr-clue-card small{display:block;font-size:.6rem;color:var(--gold);font-weight:700;margin-bottom:2px}\n\n/* Full-Spread 3D Map */\n.lr-map3d-wrap{position:relative;width:100%;height:486px;border-radius:8px;overflow:hidden;border:1.5px solid rgba(138,93,28,.55);background:radial-gradient(circle at 50% 45%,#10253a 0%,#08121f 100%);user-select:none}\n.lr-map3d-wrap.is-tall{height:76vh;min-height:540px}\n.lr-map3d-canvas{width:100%;height:100%;display:block;touch-action:none;cursor:grab}\n.lr-map3d-canvas:active{cursor:grabbing}\n.lr-map3d-bar{position:absolute;top:8px;left:8px;right:8px;z-index:35;display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;pointer-events:none}\n.lr-map3d-btns{display:flex;gap:5px;flex-wrap:wrap;pointer-events:auto}\n.lr-map3d-btn{appearance:none;cursor:pointer;font:inherit;font-size:.68rem;font-weight:700;padding:4px 9px;border-radius:7px;border:1px solid rgba(223,181,107,.55);background:rgba(18,13,24,.86);color:#ffebc0;backdrop-filter:blur(4px)}\n.lr-map3d-btn:hover{border-color:#ffe89e;background:rgba(76,32,48,.92)}\n.lr-map3d-btn.is-hi{background:linear-gradient(180deg,rgba(168,42,64,.92),rgba(98,20,36,.92));border-color:#ffe082;color:#fff6d6}\n.lr-map3d-status{pointer-events:auto;font-size:.66rem;padding:4px 9px;border-radius:7px;background:rgba(14,10,20,.82);border:1px solid rgba(223,181,107,.35);color:#e8d8c8}\n.lr-map3d-info{position:absolute;left:10px;bottom:10px;z-index:35;max-width:300px;padding:8px 11px;border-radius:9px;background:rgba(16,11,22,.92);border:1px solid rgba(223,181,107,.55);box-shadow:0 8px 24px rgba(0,0,0,.68);font-size:.72rem;line-height:1.5;color:#f3e8dc}\n.lr-map3d-info strong{display:block;color:#ffe6a0;font-size:.82rem;margin-bottom:2px}\n.lr-map3d-info small{display:block;color:#c7b4b8;font-size:.66rem}\n.lr-map3d-boot{position:absolute;inset:0;z-index:40;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;background:rgba(10,16,28,.88);color:#ffebc0;font-size:.82rem;text-align:center;padding:16px}\n.lr-map3d-hint{position:absolute;right:10px;bottom:10px;z-index:34;font-size:.62rem;padding:3px 8px;border-radius:6px;background:rgba(12,10,18,.72);color:#cbb8bc;border:1px solid rgba(223,181,107,.24);pointer-events:none}\n\n/* Bottom Page-Turn Bar */\n.lr-turn-bar{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:8px;padding:2px 4px}\n.lr-turn-btn{\n  appearance:none;cursor:pointer;font:inherit;font-size:.72rem;font-weight:700;letter-spacing:.06em;\n  padding:5px 13px;border-radius:6px;color:#fae6be;\n  background:linear-gradient(180deg,rgba(120,40,56,.85),rgba(66,18,28,.9));\n  border:1px solid rgba(223,181,107,.5);transition:filter .14s ease,transform .14s ease;\n}\n.lr-turn-btn:hover:not([disabled]){filter:brightness(1.18);transform:translateY(-1px)}\n.lr-turn-btn[disabled]{opacity:.36;cursor:not-allowed}\n.lr-page-ind{font-size:.72rem;color:#e6cfa4;letter-spacing:.08em}\n\n.lr-error{border:1px solid #9c4655;background:#321c22;color:#ffd8de;padding:.7rem;font:12px/1.5 sans-serif;margin-top:.5rem;border-radius:6px}\n@media(max-width:680px){\n  .lr-desk{padding:10px 6px}\n  .lr-spread{grid-template-columns:1fr}\n  .lr-spine-shadow{display:none}\n  .lr-page-left,.lr-page-right{padding:14px 14px 30px}\n  .lr-page-left{border-bottom:1.5px dashed rgba(138,93,28,.35)}\n  .lr-scroll-body{max-height:360px}\n}";
     (document.head || document.documentElement || document.body).appendChild(st);
   }
-  const hostRoot = typeof document !== 'undefined' ? document.getElementById("lr-root") : null; if (hostRoot && !hostRoot.dataset.lrHydrated) { hostRoot.dataset.lrHydrated = '1'; hostRoot.innerHTML = "<section class=\"lr-hud\" aria-label=\"百日誓火巡礼状态\">\n    <svg class=\"lr-corner tl\" width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M2 22V6L6 2H22\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"/><circle cx=\"7\" cy=\"7\" r=\"1.6\" fill=\"currentColor\"/></svg>\n    <svg class=\"lr-corner tr\" width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M22 22V6L18 2H2\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"/><circle cx=\"17\" cy=\"7\" r=\"1.6\" fill=\"currentColor\"/></svg>\n    <svg class=\"lr-corner bl\" width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M2 2V18L6 22H22\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"/><circle cx=\"7\" cy=\"17\" r=\"1.6\" fill=\"currentColor\"/></svg>\n    <svg class=\"lr-corner br\" width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M22 2V18L18 22H2\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"/><circle cx=\"17\" cy=\"17\" r=\"1.6\" fill=\"currentColor\"/></svg>\n\n    <header id=\"lr-head-banner\" class=\"lr-head\">\n      <div class=\"lr-brand\">\n        <div class=\"lr-emblem\" aria-hidden=\"true\">\n          <svg width=\"28\" height=\"28\" viewBox=\"0 0 32 32\" fill=\"none\">\n            <path d=\"M6 21L9 11L13.5 15L16 8L18.5 15L23 11L26 21H6Z\" stroke=\"#dfb56b\" stroke-width=\"1.4\"/>\n            <path d=\"M16 4C18 7.2 20 9.4 20 12.2C20 14.5 18.2 16.3 16 16.3C13.8 16.3 12 14.5 12 12.2C12 9.4 14 7.2 16 4Z\" fill=\"rgba(201,59,84,.72)\" stroke=\"#f6d899\" stroke-width=\"1\"/>\n            <path d=\"M7 24.5H25\" stroke=\"#dfb56b\" stroke-width=\"1.2\" stroke-dasharray=\"2 2\"/>\n          </svg>\n        </div>\n        <div>\n          <span class=\"lr-kicker\">百日誓火巡礼 · 阿尔德维亚双冠纪</span>\n          <h2>爱的新生之日</h2>\n        </div>\n      </div>\n\n      <div class=\"lr-dial-wrap\">\n        <div class=\"lr-dial\" title=\"百日婚钟倒计时\">\n          <svg width=\"52\" height=\"52\" viewBox=\"0 0 52 52\" aria-hidden=\"true\">\n            <circle cx=\"26\" cy=\"26\" r=\"21\" fill=\"none\" stroke=\"rgba(223,181,107,.16)\" stroke-width=\"3.2\"/>\n            <circle id=\"lr-dial-arc\" cx=\"26\" cy=\"26\" r=\"21\" fill=\"none\" stroke=\"url(#lr-grad)\" stroke-width=\"3.2\" stroke-linecap=\"round\" stroke-dasharray=\"131.95\" stroke-dashoffset=\"130\" transform=\"rotate(-90 26 26)\"/>\n            <defs><linearGradient id=\"lr-grad\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0%\" stop-color=\"#c93b54\"/><stop offset=\"100%\" stop-color=\"#dfb56b\"/></linearGradient></defs>\n          </svg>\n          <span class=\"lr-dial-num\"><b id=\"lr-day-num\">1</b><small>日</small></span>\n        </div>\n        <div class=\"lr-dial-meta\">\n          <span id=\"lr-pressure\" class=\"lr-seal\">星盘苏醒中</span>\n          <em id=\"lr-countdown\">百日之约尚余 99 日</em>\n        </div>\n      </div>\n    </header>\n\n    <div class=\"lr-primary\">\n      <div class=\"lr-cell\">\n        <small>当下驻足</small>\n        <strong id=\"lr-location\">—</strong>\n        <em id=\"lr-chapter-tag\">第一篇 · 现代</em>\n      </div>\n      <div class=\"lr-cell\">\n        <small>下一程</small>\n        <strong id=\"lr-next\">—</strong>\n        <em id=\"lr-time-slot\">晨光微熹</em>\n      </div>\n      <div class=\"lr-cell\">\n        <small>行旅诗碑</small>\n        <strong id=\"lr-progress\">0/72</strong>\n        <div class=\"lr-track\" aria-hidden=\"true\"><i id=\"lr-progressbar\"></i></div>\n      </div>\n      <div class=\"lr-cell\">\n        <small>誓火战绩</small>\n        <strong id=\"lr-combat-stat\">0胜 0败</strong>\n        <em id=\"lr-power-rank\">誓火共鸣 Lv.1</em>\n      </div>\n    </div>\n\n    <div class=\"lr-oath-banner\">\n      <div class=\"lr-feine-badge\" aria-hidden=\"true\">\n        <img id=\"lr-feine-img\" alt=\"绯涅手札小像\"/>\n      </div>\n      <div class=\"lr-oath-copy\">\n        <span class=\"lr-oath-label\">\n          <svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" aria-hidden=\"true\"><path d=\"M12 3c2 3.5 5 5.5 5 10a5 5 0 1 1-10 0c0-2.2 1-4.3 2.5-5.8.2 1.8 1.2 2.8 2.5 2.8-.6-2.2-.8-4.5 0-7Z\"/></svg>\n          百日巡礼 · <b id=\"lr-stage-pill\">敌对未婚夫妻</b>\n        </span>\n        <p id=\"lr-bond\">剑锋未收，静候下一段同路光景。</p>\n      </div>\n    </div>\n\n    <div class=\"lr-secondary\">\n      <span>世局：<b id=\"lr-peace\">—</b></span>\n      <span>风声：<b id=\"lr-event\">—</b></span>\n      <span>战意：<b id=\"lr-threat\">—</b></span>\n      <span>步调：<b id=\"lr-leisure\">—</b></span>\n    </div>\n\n    <div id=\"lr-party\" class=\"lr-party-grid\" aria-label=\"四人小队状态\"></div>\n  </section>\n\n  <details class=\"lr-manual\">\n    <summary>\n      <span class=\"lr-manual-title\">\n        <svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" aria-hidden=\"true\"><path d=\"M4 19.5A2.5 2.5 0 0 1 6.5 17H20\"/><path d=\"M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z\"/></svg>\n        巡礼手札 · 誓约牌库\n      </span>\n      <small id=\"lr-manual-hint\">3D大陆沙盘 · 路线星图 · 酒馆诗篇 · 30张构筑牌库</small>\n    </summary>\n    <div class=\"lr-tabs\" role=\"tablist\" aria-label=\"手札栏目\">\n      <button type=\"button\" role=\"tab\" aria-selected=\"true\" data-tab=\"route\">路线星图</button>\n      <button type=\"button\" role=\"tab\" aria-selected=\"false\" data-tab=\"map3d\">🗺 3D大陆沙盘</button>\n      <button type=\"button\" role=\"tab\" aria-selected=\"false\" data-tab=\"chronicle\">酒馆诗篇</button>\n      <button type=\"button\" role=\"tab\" aria-selected=\"false\" data-tab=\"deck\">誓约牌库</button>\n    </div>\n    <section class=\"lr-panel\" data-panel=\"route\"><div id=\"lr-route\"></div></section>\n    <section class=\"lr-panel lr-map3d-panel\" data-panel=\"map3d\" hidden><div id=\"lr-map3d\"></div></section>\n    <section class=\"lr-panel lr-chronicle\" data-panel=\"chronicle\" hidden><div id=\"lr-chronicle\"></div></section>\n    <section class=\"lr-panel lr-deck-panel\" data-panel=\"deck\" hidden><div id=\"lr-deck\"></div></section>\n  </details>\n  <p id=\"lr-error\" class=\"lr-error\" hidden></p>"; }
+  const hostRoot = typeof document !== 'undefined' ? document.getElementById("lr-root") : null; if (hostRoot && !hostRoot.dataset.lrHydrated) { hostRoot.dataset.lrHydrated = '1'; hostRoot.innerHTML = "<div class=\"lr-book-stage\" id=\"lr-book-stage\">\n    <!-- Top Silk Ribbon Bookmarks -->\n    <nav class=\"lr-ribbons\" role=\"tablist\" aria-label=\"巡礼手札书签\">\n      <button type=\"button\" role=\"tab\" class=\"lr-ribbon rb-1\" aria-selected=\"true\" data-page=\"0\"><i>📜</i><span>卷首纪要</span></button>\n      <button type=\"button\" role=\"tab\" class=\"lr-ribbon rb-2\" aria-selected=\"false\" data-page=\"1\"><i>🪶</i><span>旅伴诗篇</span></button>\n      <button type=\"button\" role=\"tab\" class=\"lr-ribbon rb-3\" aria-selected=\"false\" data-page=\"2\"><i>🃏</i><span>誓约牌库</span></button>\n      <button type=\"button\" role=\"tab\" class=\"lr-ribbon rb-4\" aria-selected=\"false\" data-page=\"3\"><i>🧭</i><span>七十二站</span></button>\n      <button type=\"button\" role=\"tab\" class=\"lr-ribbon rb-5\" aria-selected=\"false\" data-page=\"4\"><i>🗺</i><span>大陆沙盘</span></button>\n      <button type=\"button\" role=\"tab\" class=\"lr-ribbon rb-6\" aria-selected=\"false\" data-page=\"5\"><i>🎒</i><span>行囊线索</span></button>\n    </nav>\n\n    <!-- Leather Hardcover & Brass Corners -->\n    <div class=\"lr-book-cover\">\n      <span class=\"lr-clasp tl\" aria-hidden=\"true\"></span>\n      <span class=\"lr-clasp tr\" aria-hidden=\"true\"></span>\n      <span class=\"lr-clasp bl\" aria-hidden=\"true\"></span>\n      <span class=\"lr-clasp br\" aria-hidden=\"true\"></span>\n\n      <div class=\"lr-paper-stack\" id=\"lr-paper-stack\">\n        <div class=\"lr-spine-shadow\" aria-hidden=\"true\"></div>\n\n        <!-- ==================== SPREAD 0: 卷首纪要 ==================== -->\n        <section class=\"lr-spread is-active\" data-spread=\"0\" aria-label=\"卷首纪要\">\n          <div class=\"lr-page lr-page-left\">\n            <div class=\"lr-emblem-crest\">\n              <img id=\"lr-book-crest\" alt=\"双冠纹章\"/>\n            </div>\n            <header class=\"lr-title-block\">\n              <span class=\"lr-kicker\">百日誓火巡礼 · 阿尔德维亚双冠纪</span>\n              <h2>爱的新生之日</h2>\n            </header>\n\n            <div class=\"lr-dial-row\">\n              <div class=\"lr-dial\" title=\"百日婚钟倒计时\">\n                <svg width=\"58\" height=\"58\" viewBox=\"0 0 52 52\" aria-hidden=\"true\">\n                  <circle cx=\"26\" cy=\"26\" r=\"21\" fill=\"none\" stroke=\"rgba(138,93,28,.22)\" stroke-width=\"3.2\"/>\n                  <circle id=\"lr-dial-arc\" cx=\"26\" cy=\"26\" r=\"21\" fill=\"none\" stroke=\"url(#lr-grad)\" stroke-width=\"3.4\" stroke-linecap=\"round\" stroke-dasharray=\"131.95\" stroke-dashoffset=\"130\" transform=\"rotate(-90 26 26)\"/>\n                  <defs><linearGradient id=\"lr-grad\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0%\" stop-color=\"#9e2438\"/><stop offset=\"100%\" stop-color=\"#c99335\"/></linearGradient></defs>\n                </svg>\n                <span class=\"lr-dial-num\"><b id=\"lr-day-num\">1</b><small>日</small></span>\n              </div>\n              <div class=\"lr-dial-meta\">\n                <span id=\"lr-pressure\" class=\"lr-seal\">星盘苏醒中</span>\n                <em id=\"lr-countdown\">百日之约尚余 99 日</em>\n                <small id=\"lr-time-slot\">晨光微熹</small>\n              </div>\n            </div>\n\n            <div class=\"lr-primary\">\n              <div class=\"lr-cell\">\n                <small>当下驻足</small>\n                <strong id=\"lr-location\">—</strong>\n                <em id=\"lr-chapter-tag\">第一篇 · 现代</em>\n              </div>\n              <div class=\"lr-cell\">\n                <small>下一程</small>\n                <strong id=\"lr-next\">—</strong>\n                <em id=\"lr-leisure\">行程从容</em>\n              </div>\n              <div class=\"lr-cell\">\n                <small>行旅诗碑</small>\n                <strong id=\"lr-progress\">0/72</strong>\n                <div class=\"lr-track\" aria-hidden=\"true\"><i id=\"lr-progressbar\"></i></div>\n              </div>\n              <div class=\"lr-cell\">\n                <small>誓火战绩</small>\n                <strong id=\"lr-combat-stat\">0胜 0败</strong>\n                <em id=\"lr-power-rank\">誓火共鸣 Lv.1</em>\n              </div>\n            </div>\n            <footer class=\"lr-folio\"><span>P.01</span><em>卷首 · 巡礼纪要</em></footer>\n          </div>\n\n          <div class=\"lr-page lr-page-right\">\n            <h3 class=\"lr-pg-head\"><span>绯涅手札 · 誓约状态</span><small id=\"lr-stage-pill\">敌对未婚夫妻</small></h3>\n            <div class=\"lr-oath-banner\">\n              <div class=\"lr-feine-badge\" aria-hidden=\"true\">\n                <img id=\"lr-feine-img\" alt=\"绯涅手札小像\"/>\n              </div>\n              <div class=\"lr-oath-copy\">\n                <p id=\"lr-bond\">剑锋未收，静候下一段同路光景。</p>\n              </div>\n            </div>\n\n            <h3 class=\"lr-pg-head\"><span>天下局势 · 当前风声</span><small>实录</small></h3>\n            <div class=\"lr-ledger\">\n              <div class=\"lr-ledger-row\"><span>世局走向</span><b id=\"lr-peace\">—</b></div>\n              <div class=\"lr-ledger-row\"><span>当前风声</span><b id=\"lr-event\">—</b></div>\n              <div class=\"lr-ledger-row\"><span>战意威胁</span><b id=\"lr-threat\">—</b></div>\n            </div>\n\n            <h3 class=\"lr-pg-head\"><span>手札目录 · 快捷翻阅</span><small>点击直达</small></h3>\n            <div class=\"lr-toc\">\n              <button type=\"button\" data-jump=\"1\"><b>Ⅱ · 旅伴与诗篇</b><small>四人小队状态 · 酒馆铭文</small></button>\n              <button type=\"button\" data-jump=\"2\"><b>Ⅲ · 誓约牌库</b><small>左页收藏筛选 · 右页30张构筑</small></button>\n              <button type=\"button\" data-jump=\"3\"><b>Ⅳ · 七十二站</b><small>八大篇章全路线总览</small></button>\n              <button type=\"button\" data-jump=\"4\"><b>Ⅴ · 大陆沙盘</b><small>跨页 3D 实时大陆沙盘</small></button>\n              <button type=\"button\" data-jump=\"5\"><b>Ⅵ · 行囊与线索</b><small>随身物品背包 · 开放线索</small></button>\n            </div>\n            <footer class=\"lr-folio\"><em>卷首 · 局势与目录</em><span>P.02</span></footer>\n          </div>\n        </section>\n\n        <!-- ==================== SPREAD 1: 旅伴与诗篇 ==================== -->\n        <section class=\"lr-spread\" data-spread=\"1\" hidden aria-label=\"旅伴与酒馆诗篇\">\n          <div class=\"lr-page lr-page-left\">\n            <h3 class=\"lr-pg-head\"><span>同行旅伴 · 四人近况</span><small>使团名录</small></h3>\n            <div id=\"lr-party\" class=\"lr-party-grid\" aria-label=\"四人小队状态\"></div>\n            <footer class=\"lr-folio\"><span>P.03</span><em>旅伴近况</em></footer>\n          </div>\n          <div class=\"lr-page lr-page-right\">\n            <h3 class=\"lr-pg-head\"><span>酒馆诗篇 · 沿途铭文</span><small>吟游实录</small></h3>\n            <div id=\"lr-chronicle\" class=\"lr-scroll-body\"></div>\n            <footer class=\"lr-folio\"><em>酒馆诗篇</em><span>P.04</span></footer>\n          </div>\n        </section>\n\n        <!-- ==================== SPREAD 2: 誓约牌库（左收藏右卡组） ==================== -->\n        <section class=\"lr-spread\" data-spread=\"2\" hidden aria-label=\"誓约牌库与构筑\">\n          <div class=\"lr-page lr-page-left\">\n            <h3 class=\"lr-pg-head\"><span>誓约收藏册 · 检索与筛选</span><small id=\"lr-deck-coll-stat\">已收集秘牌</small></h3>\n            <div id=\"lr-deck-left\" class=\"lr-scroll-body\"></div>\n            <footer class=\"lr-folio\"><span>P.05</span><em>秘牌收藏册</em></footer>\n          </div>\n          <div class=\"lr-page lr-page-right\">\n            <h3 class=\"lr-pg-head\"><span>当前出战卡组</span><small id=\"lr-deck-side-stat\">30/30</small></h3>\n            <div id=\"lr-deck-right\" class=\"lr-scroll-body\"></div>\n            <footer class=\"lr-folio\"><em>套牌构筑</em><span>P.06</span></footer>\n          </div>\n        </section>\n\n        <!-- ==================== SPREAD 3: 七十二站 ==================== -->\n        <section class=\"lr-spread\" data-spread=\"3\" hidden aria-label=\"七十二站路线\">\n          <div class=\"lr-page lr-page-left\">\n            <h3 class=\"lr-pg-head\"><span>西境与魔境初行 · 第一至四篇</span><small>L001–L036</small></h3>\n            <div id=\"lr-route-left\" class=\"lr-scroll-body\"></div>\n            <footer class=\"lr-folio\"><span>P.07</span><em>七十二站 · 上</em></footer>\n          </div>\n          <div class=\"lr-page lr-page-right\">\n            <h3 class=\"lr-pg-head\"><span>魔王疆土至终点 · 第五至八篇</span><small>L037–L072</small></h3>\n            <div id=\"lr-route-right\" class=\"lr-scroll-body\"></div>\n            <footer class=\"lr-folio\"><em>七十二站 · 下</em><span>P.08</span></footer>\n          </div>\n        </section>\n\n        <!-- ==================== SPREAD 4: 跨两页 3D 大陆沙盘 ==================== -->\n        <section class=\"lr-spread lr-spread-full\" data-spread=\"4\" hidden aria-label=\"阿尔德维亚3D大陆沙盘\">\n          <div class=\"lr-page-full\">\n            <div id=\"lr-map3d\"></div>\n            <footer class=\"lr-folio lr-folio-full\"><span>P.09</span><em>阿尔德维亚全境 3D 实时沙盘 · 72 站真空间标牌</em><span>P.10</span></footer>\n          </div>\n        </section>\n\n        <!-- ==================== SPREAD 5: 行囊背包与开放线索 ==================== -->\n        <section class=\"lr-spread\" data-spread=\"5\" hidden aria-label=\"行囊背包与开放线索\">\n          <div class=\"lr-page lr-page-left\">\n            <h3 class=\"lr-pg-head\"><span>随身行囊 · 实体物品清单</span><small>不含战斗卡牌</small></h3>\n            <div id=\"lr-bag\" class=\"lr-scroll-body\"></div>\n            <footer class=\"lr-folio\"><span>P.11</span><em>行囊背包</em></footer>\n          </div>\n          <div class=\"lr-page lr-page-right\">\n            <h3 class=\"lr-pg-head\"><span>开放线索与行路条件</span><small>旅途备忘</small></h3>\n            <div id=\"lr-clues\" class=\"lr-scroll-body\"></div>\n            <footer class=\"lr-folio\"><em>线索与补给</em><span>P.12</span></footer>\n          </div>\n        </section>\n      </div>\n\n      <!-- Bottom Page Turn Bar -->\n      <div class=\"lr-turn-bar\">\n        <button type=\"button\" id=\"lr-prev-page\" class=\"lr-turn-btn\">◀ 上一跨页</button>\n        <span id=\"lr-page-indicator\" class=\"lr-page-ind\">第 1 / 6 跨页 · 卷首纪要</span>\n        <button type=\"button\" id=\"lr-next-page\" class=\"lr-turn-btn\">下一跨页 ▶</button>\n      </div>\n    </div>\n  </div>\n  <p id=\"lr-error\" class=\"lr-error\" hidden></p>"; }
 })();
 (function (root) {
   'use strict';
@@ -237,12 +237,15 @@
   }
 
   function renderRoute(state){
-    const target = $one('#lr-route');
-    if (!target) return;
-    target.textContent = '';
+    const leftBox = $one('#lr-route-left');
+    const rightBox = $one('#lr-route-right');
+    if (!leftBox || !rightBox) return;
+    leftBox.textContent = '';
+    rightBox.textContent = '';
     const done = state.旅程 && state.旅程.已完成地点 || {};
     const current = state.旅程 && state.旅程.当前地点ID;
     for (let c = 1; c <= 8; c += 1) {
+      const target = c <= 4 ? leftBox : rightBox;
       const section = el('section', 'lr-chapter');
       section.append(el('h3', '', CHAPTER_NAMES[c - 1]));
       const grid = el('div', 'lr-sites');
@@ -254,6 +257,86 @@
       });
       section.append(grid);
       target.append(section);
+    }
+  }
+
+  let activeBagCat = 'all';
+  function renderBag(state){
+    const box = $one('#lr-bag');
+    if (!box) return;
+    box.textContent = '';
+    const rawBag = (state && (state.行囊 || state.背包)) || {};
+    const items = Object.entries(rawBag)
+      .map(([name, info]) => {
+        if (info && typeof info === 'object') {
+          return {
+            name,
+            qty: Number(info.数量 !== undefined ? info.数量 : (info.count !== undefined ? info.count : 1)),
+            cat: String(info.类别 || info.category || '杂物'),
+            desc: String(info.介绍 || info.描述 || info.desc || '随身携带的旅途物品。')
+          };
+        }
+        return { name, qty: 1, cat: '杂物', desc: String(info || '随身携带的旅途物品。') };
+      })
+      .filter(it => it.qty > 0);
+
+    const cats = ['all', '信物', '装备', '补给', '文书', '钱币', '杂物'];
+    const fRow = el('div', 'lr-filter-row');
+    cats.forEach(c => {
+      const b = el('button', 'lr-filter-btn' + (activeBagCat === c ? ' is-active' : ''), c === 'all' ? `全部(${items.length})` : c);
+      b.type = 'button';
+      b.onclick = () => { activeBagCat = c; renderBag(lastState || state); };
+      fRow.append(b);
+    });
+    box.append(fRow);
+
+    const shown = activeBagCat === 'all' ? items : items.filter(it => it.cat === activeBagCat);
+    if (!shown.length) {
+      box.append(el('p', 'lr-empty', items.length ? '该分类下暂无随身物品。' : '行囊暂空。沿途获得的信物、装备、补给、文书与钱币会自动收录于此（战斗卡牌请移步「誓约牌库」）。'));
+      return;
+    }
+    const grid = el('div', 'lr-bag-grid');
+    shown.forEach(it => {
+      const card = el('article', 'lr-bag-item');
+      const top = el('div', 'lr-bag-top');
+      top.append(el('strong', '', it.name));
+      const tags = el('div', 'lr-bag-tags');
+      tags.append(el('span', 'lr-bag-cat', it.cat), el('span', 'lr-bag-qty', '×' + it.qty));
+      top.append(tags);
+      card.append(top, el('p', 'lr-bag-desc', it.desc));
+      grid.append(card);
+    });
+    box.append(grid);
+  }
+
+  function renderClues(state){
+    const box = $one('#lr-clues');
+    if (!box) return;
+    box.textContent = '';
+    const clues = (state && state.记忆 && state.记忆.开放线索) || {};
+    const cond = (state && state.旅程 && state.旅程.行路条件) || {};
+    const clueEntries = Object.entries(clues);
+    if (clueEntries.length) {
+      const list = el('div', 'lr-clue-list');
+      clueEntries.forEach(([k, v]) => {
+        const card = el('div', 'lr-clue-card');
+        card.append(el('small', '', k), document.createTextNode(String(v || '')));
+        list.append(card);
+      });
+      box.append(list);
+    } else {
+      box.append(el('p', 'lr-empty', '当前暂无未解开的开放线索。'));
+    }
+    const condEntries = Object.entries(cond);
+    if (condEntries.length) {
+      box.append(el('h3', 'lr-pg-head', '行路与补给条件'));
+      const ledger = el('div', 'lr-ledger');
+      condEntries.forEach(([k, v]) => {
+        const row = el('div', 'lr-ledger-row');
+        row.append(el('span', '', k), el('b', '', String(v)));
+        ledger.append(row);
+      });
+      box.append(ledger);
     }
   }
 
@@ -293,9 +376,12 @@
   }
 
   function renderDeck(state){
-    const box = $one('#lr-deck');
-    if (!box) return;
-    box.textContent = '';
+    const leftHost = $one('#lr-deck-left');
+    const rightHost = $one('#lr-deck-right');
+    if (!leftHost || !rightHost) return;
+    leftHost.textContent = '';
+    rightHost.textContent = '';
+    const box = leftHost;
     const combat = state.战斗系统 || {};
     const customMap = combat.自制卡牌库 && typeof combat.自制卡牌库 === 'object' ? combat.自制卡牌库 : {};
     Object.values(customMap).forEach(cc => { if (cc && cc.id && !CARD_BY_ID[cc.id]) CARD_BY_ID[cc.id] = cc; });
@@ -364,15 +450,16 @@
     const deckCounts = getDeckCounts(draftDeck);
     const total = draftDeck.length;
 
-    // Top bar + GitHub Art Base URL config
-    const bar = el('div', 'lr-deck-bar');
-    bar.append(el('span', 'lr-deck-count', `炉石收藏册 · 已收集 ${Object.keys(collection).length} / ${CARDS.filter(x => !x.token).length} 种秘牌`));
+    // Update page header stats + move art base config neatly to bottom of right page
+    text('#lr-deck-coll-stat', `已收集 ${Object.keys(collection).length} / ${CARDS.filter(x => !x.token).length} 种`);
+    text('#lr-deck-side-stat', `${deckId} (${total}/30)`);
     const artWrap = el('div', 'lr-deck-btns');
+    artWrap.style.marginTop = '10px';
     const artInput = document.createElement('input');
     artInput.type = 'text';
     artInput.value = artBase;
-    artInput.placeholder = 'GitHub 原画前缀，例：https://testingcf.jsdelivr.net/gh/yatexy/仓库@main/';
-    artInput.style.cssText = 'width:230px;padding:3px 7px;border-radius:6px;border:1px solid rgba(227,191,132,.35);background:rgba(16,12,20,.65);color:#f4ede2;font-size:.68rem;';
+    artInput.placeholder = 'GitHub 原画前缀…';
+    artInput.style.cssText = 'flex:1;min-width:130px;padding:4px 7px;border-radius:5px;border:1px solid rgba(138,93,28,.4);background:#fffaf0;color:#2b1d15;font-size:.66rem;';
     const artSave = el('button', 'lr-mini-btn', '保存图床');
     artSave.type = 'button';
     artSave.onclick = async () => {
@@ -384,8 +471,6 @@
       renderDeck(lastState || state);
     };
     artWrap.append(artInput, artSave);
-    bar.append(artWrap);
-    box.append(bar);
 
     if (deckMsg) box.append(el('p', 'lr-deck-msg', deckMsg));
 
@@ -478,8 +563,7 @@
     });
     box.append(chRow);
 
-    // 2-column Hearthstone Layout: Left visual cards, Right vertical deck strips
-    const wrap = el('div', 'lr-hs-wrap');
+    // Left Page = Visual Card Collection Grid, Right Page = Current 30-Card Deck!
     const leftArea = el('div', '');
 
     const ownedIds = Object.keys(collection).filter(id => Number(collection[id] || 0) > 0 && CARD_BY_ID[id] && !CARD_BY_ID[id].token);
@@ -537,7 +621,7 @@
           if (cached) {
             img.src = cached;
           } else {
-            const vq = 'my6zot3v';
+            const vq = 'my70mtzv';
             const q = vq && !vq.includes('BUILD_VER') ? ('?v=' + vq) : '';
             const primary = normBase + 'cards/' + c.id + '.webp' + q;
             let h = 2166136261;
@@ -699,10 +783,9 @@
       );
       strips.append(strip);
     });
-    side.append(strips);
-
-    wrap.append(leftArea, side);
-    box.append(wrap);
+    side.append(strips, artWrap);
+    box.append(leftArea);
+    rightHost.append(side);
   }
 
   function leisureText(pressure){
@@ -713,10 +796,14 @@
     const raw = String((combat && combat.图床前缀) || 'https://testingcf.jsdelivr.net/gh/yatexy/aldevia-hearth-assets@main/').trim();
     const base = raw ? (raw.endsWith('/') ? raw : (raw + '/')) : '';
     if (!base) return;
-    const head = $one('#lr-head-banner');
-    if (head && !head.dataset.bgSet) {
-      head.dataset.bgSet = '1';
-      head.style.backgroundImage = `linear-gradient(102deg,rgba(22,12,20,.9) 0%,rgba(22,12,20,.56) 52%,rgba(20,11,18,.88) 100%),url('${base}ui/status_banner.webp')`;
+    const desk = $one('#lr-root');
+    if (desk && !desk.dataset.bgSet) {
+      desk.dataset.bgSet = '1';
+      desk.style.backgroundImage = `radial-gradient(ellipse at 50% 48%,rgba(26,14,12,.38),rgba(10,6,6,.82)),url('${base}ui/book_tabletop_bg.webp')`;
+    }
+    const crest = $one('#lr-book-crest');
+    if (crest && !crest.getAttribute('src')) {
+      crest.src = base + 'ui/book_emblem_header.webp';
     }
     const img = $one('#lr-feine-img');
     if (img && !img.getAttribute('src')) {
@@ -773,6 +860,8 @@
       renderRoute(state);
       renderChronicle(state);
       renderDeck(state);
+      renderBag(state);
+      renderClues(state);
       if (map3dCtx) map3dCtx.syncState(state);
       $one('#lr-error').hidden = true;
       return true;
@@ -838,8 +927,7 @@
     const wrap = el('div', 'lr-map3d-wrap');
     const canvas = document.createElement('canvas');
     canvas.className = 'lr-map3d-canvas';
-    const labelsLayer = el('div', 'lr-map3d-labels');
-    const bootBox = el('div', 'lr-map3d-boot', '正在加载阿尔德维亚 3D 大陆沙盘（约 750 KB）……');
+    const bootBox = el('div', 'lr-map3d-boot', '正在加载阿尔德维亚 3D 大陆沙盘（约 2.1 MB）……');
 
     const bar = el('div', 'lr-map3d-bar');
     const btns = el('div', 'lr-map3d-btns');
@@ -853,9 +941,9 @@
 
     const infoCard = el('div', 'lr-map3d-info');
     infoCard.hidden = true;
-    const hint = el('div', 'lr-map3d-hint', '左键旋转 · 滚轮缩放 · 右键平移 · 点击地名聚焦');
+    const hint = el('div', 'lr-map3d-hint', '左键旋转 · 滚轮缩放 · 右键平移 · 点击悬浮地名聚焦');
 
-    wrap.append(canvas, labelsLayer, bar, infoCard, hint, bootBox);
+    wrap.append(canvas, bar, infoCard, hint, bootBox);
     host.append(wrap);
 
     let labelMode = 'major';
@@ -933,31 +1021,111 @@
         flyAnim = { startTarget, endTarget: vec.clone(), startPos, endPos, t: 0 };
       }
 
+      // True 3D Spatial Floating Sprite Labels (Perspective Scaling + Depth-Tested Mountain Occlusion + Vertical Stems)
+      const labelGroup = new THREE.Group();
+      scene.add(labelGroup);
+      const spriteList = [];
       const pinItems = [];
+
+      function makeLabelTexture(textStr, kind) {
+        const c = document.createElement('canvas');
+        c.width = 384;
+        c.height = 96;
+        const ctx = c.getContext('2d');
+        ctx.clearRect(0, 0, c.width, c.height);
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        const fontSize = kind === 'current' ? 42 : (kind === 'wonder' ? 36 : 30);
+        ctx.font = `800 ${fontSize}px "Noto Serif SC","Source Han Serif SC","Microsoft YaHei",serif`;
+        // Crisp dark outline halo so pure floating text reads cleanly against snow, lava & sky!
+        ctx.lineJoin = 'round';
+        ctx.lineWidth = kind === 'current' ? 11 : 9;
+        ctx.strokeStyle = kind === 'current' ? 'rgba(68,10,24,0.95)' : 'rgba(8,10,18,0.92)';
+        ctx.strokeText(textStr, c.width / 2, c.height / 2);
+        ctx.shadowColor = kind === 'current' ? 'rgba(255,196,88,0.85)' : (kind === 'wonder' ? 'rgba(255,212,118,0.55)' : 'rgba(0,0,0,0.65)');
+        ctx.shadowBlur = kind === 'current' ? 14 : 8;
+        ctx.fillStyle = kind === 'current' ? '#ffe896' : (kind === 'done' ? '#9bf5c8' : (kind === 'wonder' ? '#ffdfa0' : '#f4efe6'));
+        ctx.fillText(textStr, c.width / 2, c.height / 2);
+        const tex = new THREE.CanvasTexture(c);
+        tex.colorSpace = THREE.SRGBColorSpace;
+        tex.anisotropy = 4;
+        tex.needsUpdate = true;
+        return tex;
+      }
+
       LOCATIONS.forEach(loc => {
         const coord = MAP_COORDS[loc.id];
         if (!coord) return;
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'lr-map3d-pin' + (coord[3] === 1 ? ' is-wonder' : '');
-        btn.textContent = loc.name;
-        btn.onclick = ev => {
-          ev.stopPropagation();
-          const v = locToVec(loc.id);
-          flyTo(v, 72);
-          const doneMap = (lastState && lastState.旅程 && lastState.旅程.已完成地点) || {};
-          const verses = (lastState && lastState.记忆 && lastState.记忆.酒馆诗篇) || {};
-          const doneObj = doneMap[loc.id];
-          infoCard.hidden = false;
-          infoCard.textContent = '';
-          infoCard.append(
-            el('strong', '', `${loc.id} · ${loc.name}${loc.id === currentLocId ? '（📍当前所在）' : ''}`),
-            el('small', '', CHAPTER_NAMES[loc.chapter - 1] || ''),
-            el('div', '', doneObj ? `状态：已成诗「${verses[loc.id] || doneObj.结论 || '已记录'}」` : (loc.id === currentLocId ? '状态：◆ 正在此地驻足探索' : '状态：尚未抵达'))
-          );
-        };
-        labelsLayer.append(btn);
-        pinItems.push({ loc, coord, el: btn, pos: locToVec(loc.id) });
+        const basePos = locToVec(loc.id);
+        const isWonder = coord[3] === 1;
+        const stemH = isWonder ? 9.5 : 6.2;
+
+        // Thin luminous 3D pin stem rising vertically from the landmark rooftop
+        const lineGeo = new THREE.BufferGeometry().setFromPoints([
+          basePos.clone(),
+          new THREE.Vector3(basePos.x, basePos.y + stemH, basePos.z)
+        ]);
+        const lineMat = new THREE.LineBasicMaterial({
+          color: isWonder ? 0xf5c868 : 0xcbd8e6,
+          transparent: true,
+          opacity: isWonder ? 0.72 : 0.48,
+          depthTest: true
+        });
+        const stem = new THREE.Line(lineGeo, lineMat);
+
+        const initKind = isWonder ? 'wonder' : 'minor';
+        const spMat = new THREE.SpriteMaterial({
+          map: makeLabelTexture(loc.name, initKind),
+          transparent: true,
+          depthTest: true,
+          depthWrite: false,
+          sizeAttenuation: true
+        });
+        const sprite = new THREE.Sprite(spMat);
+        sprite.position.set(basePos.x, basePos.y + stemH + 2.2, basePos.z);
+        const baseScaleX = isWonder ? 21 : 15;
+        const baseScaleY = baseScaleX * 0.25;
+        sprite.scale.set(baseScaleX, baseScaleY, 1);
+        sprite.userData = { loc, basePos };
+
+        labelGroup.add(stem, sprite);
+        spriteList.push(sprite);
+        pinItems.push({ loc, coord, pos: basePos, stem, sprite, spMat, kind: initKind, baseScaleX, baseScaleY });
+      });
+
+      function showLocInfo(loc) {
+        const doneMap = (lastState && lastState.旅程 && lastState.旅程.已完成地点) || {};
+        const verses = (lastState && lastState.记忆 && lastState.记忆.酒馆诗篇) || {};
+        const doneObj = doneMap[loc.id];
+        infoCard.hidden = false;
+        infoCard.textContent = '';
+        infoCard.append(
+          el('strong', '', `${loc.id} · ${loc.name}${loc.id === currentLocId ? '（📍当前所在）' : ''}`),
+          el('small', '', CHAPTER_NAMES[loc.chapter - 1] || ''),
+          el('div', '', doneObj ? `状态：已成诗「${verses[loc.id] || doneObj.结论 || '已记录'}」` : (loc.id === currentLocId ? '状态：◆ 正在此地驻足探索' : '状态：尚未抵达'))
+        );
+      }
+
+      // Raycaster click-to-fly on 3D Spatial Sprite Labels
+      const raycaster = new THREE.Raycaster();
+      const pointer = new THREE.Vector2();
+      let downX = 0, downY = 0;
+      canvas.addEventListener('pointerdown', ev => { downX = ev.clientX; downY = ev.clientY; });
+      canvas.addEventListener('pointerup', ev => {
+        if (Math.hypot(ev.clientX - downX, ev.clientY - downY) > 6) return;
+        const rect = canvas.getBoundingClientRect();
+        pointer.x = ((ev.clientX - rect.left) / rect.width) * 2 - 1;
+        pointer.y = -((ev.clientY - rect.top) / rect.height) * 2 + 1;
+        raycaster.setFromCamera(pointer, camera);
+        const visibleSprites = spriteList.filter(s => s.visible);
+        const hits = raycaster.intersectObjects(visibleSprites, false);
+        if (hits.length) {
+          const ud = hits[0].object.userData;
+          if (ud && ud.loc) {
+            flyTo(ud.basePos, 66);
+            showLocInfo(ud.loc);
+          }
+        }
       });
 
       function syncState(st) {
@@ -971,9 +1139,17 @@
         pinItems.forEach(item => {
           const isCur = item.loc.id === currentLocId;
           const isDone = Boolean(doneMap[item.loc.id]);
-          item.el.classList.toggle('is-current', isCur);
-          item.el.classList.toggle('is-done', isDone && !isCur);
-          item.el.textContent = isCur ? ('📍 ' + item.loc.name) : (isDone ? ('✓ ' + item.loc.name) : item.loc.name);
+          const nextKind = isCur ? 'current' : (isDone ? 'done' : (item.coord[3] === 1 ? 'wonder' : 'minor'));
+          if (item.kind !== nextKind) {
+            item.kind = nextKind;
+            const txt = isCur ? ('📍 ' + item.loc.name) : (isDone ? ('✓ ' + item.loc.name) : item.loc.name);
+            if (item.spMat.map) item.spMat.map.dispose();
+            item.spMat.map = makeLabelTexture(txt, nextKind);
+            item.spMat.needsUpdate = true;
+            const sx = isCur ? 25 : item.baseScaleX;
+            item.sprite.scale.set(sx, sx * 0.25, 1);
+            item.sprite.position.y = item.pos.y + (isCur ? 19.5 : (item.coord[3] === 1 ? 11.7 : 8.4));
+          }
         });
       }
 
@@ -1054,29 +1230,16 @@
           camera.position.lerpVectors(flyAnim.startPos, flyAnim.endPos, e);
           if (flyAnim.t >= 1) flyAnim = null;
         }
-        controls.update();
-        renderer.render(scene, camera);
-
-        const w = wrap.clientWidth, h = wrap.clientHeight;
         const camDist = camera.position.distanceTo(controls.target);
         for (let i = 0; i < pinItems.length; i += 1) {
           const item = pinItems[i];
           const isCur = item.loc.id === currentLocId;
-          const show = isCur || (labelMode === 'all') || (labelMode === 'major' && (item.coord[3] === 1 || camDist < 125));
-          if (!show) { item.el.style.display = 'none'; continue; }
-          proj.copy(item.pos);
-          proj.y += isCur ? 16 : 5;
-          proj.project(camera);
-          if (proj.z > 1 || proj.x < -1.08 || proj.x > 1.08 || proj.y < -1.08 || proj.y > 1.08) {
-            item.el.style.display = 'none';
-            continue;
-          }
-          const sx = (proj.x * 0.5 + 0.5) * w;
-          const sy = (-proj.y * 0.5 + 0.5) * h;
-          item.el.style.display = '';
-          item.el.style.left = sx.toFixed(1) + 'px';
-          item.el.style.top = sy.toFixed(1) + 'px';
+          const show = isCur || (labelMode === 'all') || (labelMode === 'major' && (item.coord[3] === 1 || camDist < 135));
+          item.sprite.visible = show;
+          item.stem.visible = show && !isCur;
         }
+        controls.update();
+        renderer.render(scene, camera);
       }
       tick();
 
@@ -1095,14 +1258,46 @@
     }
   }
 
+  // === 6-SPREAD OPEN BOOK PAGE-TURN CONTROLLER ===
+  const SPREAD_TITLES = ['卷首纪要', '旅伴与酒馆诗篇', '誓约牌库与构筑', '七十二站巡礼录', '阿尔德维亚 3D 沙盘', '随身行囊与开放线索'];
+  let activeSpread = 0;
+
+  function goSpread(nextIdx) {
+    const idx = Math.max(0, Math.min(SPREAD_TITLES.length - 1, Number(nextIdx) || 0));
+    const dirCls = idx >= activeSpread ? 'lr-flip-next' : 'lr-flip-prev';
+    activeSpread = idx;
+    document.querySelectorAll('.lr-ribbon[data-page]').forEach(btn => {
+      btn.setAttribute('aria-selected', String(Number(btn.getAttribute('data-page')) === idx));
+    });
+    document.querySelectorAll('.lr-spread[data-spread]').forEach(sec => {
+      const isTarget = Number(sec.getAttribute('data-spread')) === idx;
+      sec.hidden = !isTarget;
+      sec.classList.remove('lr-flip-next', 'lr-flip-prev');
+      if (isTarget) {
+        void sec.offsetWidth;
+        sec.classList.add(dirCls);
+      }
+    });
+    const prevBtn = $one('#lr-prev-page');
+    const nextBtn = $one('#lr-next-page');
+    const ind = $one('#lr-page-indicator');
+    if (prevBtn) prevBtn.disabled = idx === 0;
+    if (nextBtn) nextBtn.disabled = idx === SPREAD_TITLES.length - 1;
+    if (ind) ind.textContent = `第 ${idx + 1} / ${SPREAD_TITLES.length} 跨页 · ${SPREAD_TITLES[idx]}`;
+    if (idx === 4) {
+      requestAnimationFrame(() => initMap3D());
+    }
+  }
+
   document.addEventListener('click', event => {
-    const button = event.target.closest && event.target.closest('[data-tab]');
-    if (!button) return;
-    const tab = button.getAttribute('data-tab');
-    document.querySelectorAll('[data-tab]').forEach(n => n.setAttribute('aria-selected', String(n === button)));
-    document.querySelectorAll('[data-panel]').forEach(n => { n.hidden = n.getAttribute('data-panel') !== tab; });
-    if (tab === 'map3d') initMap3D();
+    const rib = event.target.closest && event.target.closest('[data-page]');
+    if (rib) { goSpread(Number(rib.getAttribute('data-page'))); return; }
+    const jmp = event.target.closest && event.target.closest('[data-jump]');
+    if (jmp) { goSpread(Number(jmp.getAttribute('data-jump'))); return; }
+    if (event.target.closest && event.target.closest('#lr-prev-page')) { goSpread(activeSpread - 1); return; }
+    if (event.target.closest && event.target.closest('#lr-next-page')) { goSpread(activeSpread + 1); return; }
   });
+  goSpread(0);
 
   const disposers = [];
   let retryTimer = null;
