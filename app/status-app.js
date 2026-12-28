@@ -1,4 +1,4 @@
-/* Aldevia Hearth Cloud App Bundle (lr-status-css) v=my64pn9k */
+/* Aldevia Hearth Cloud App Bundle (lr-status-css) v=my6l5bmt */
 (function(){
   if (typeof document !== 'undefined' && !document.getElementById("lr-status-css")) {
     const st = document.createElement('style');
@@ -301,12 +301,35 @@
     Object.values(customMap).forEach(cc => { if (cc && cc.id && !CARD_BY_ID[cc.id]) CARD_BY_ID[cc.id] = cc; });
     const collection = combat.卡牌收藏 && Object.keys(combat.卡牌收藏).length ? combat.卡牌收藏 : {};
     const deckId = combat.当前套牌ID || '默认套牌';
-    let savedDeck = (combat.已保存套牌 && Array.isArray(combat.已保存套牌[deckId])) ? combat.已保存套牌[deckId] : [];
+    const lsWins = [globalThis, typeof parent !== 'undefined' ? parent : null, typeof top !== 'undefined' ? top : null].filter(Boolean);
+    const readLocalDeck = id => {
+      for (const w of lsWins) {
+        try {
+          const raw = w.localStorage && w.localStorage.getItem('lr_saved_decks_v1');
+          if (!raw) continue;
+          const map = JSON.parse(raw);
+          if (map && Array.isArray(map[id]) && map[id].length === 30) return map[id].slice();
+        } catch (_e) {}
+      }
+      return null;
+    };
+    const writeLocalDeck = (id, arr) => {
+      for (const w of lsWins) {
+        try {
+          if (!w.localStorage) continue;
+          let map = {};
+          try { map = JSON.parse(w.localStorage.getItem('lr_saved_decks_v1') || '{}') || {}; } catch (_e) { map = {}; }
+          map[id] = arr.slice();
+          map._ts = Date.now();
+          w.localStorage.setItem('lr_saved_decks_v1', JSON.stringify(map));
+        } catch (_e) {}
+      }
+    };
+    let savedDeck = readLocalDeck(deckId) || ((combat.已保存套牌 && Array.isArray(combat.已保存套牌[deckId])) ? combat.已保存套牌[deckId] : []);
     // Auto-sync starter legendaries chosen on OpeningHome across swipe 0 -> swipe 1
     try {
-      const wins = [globalThis, typeof parent !== 'undefined' ? parent : null, typeof top !== 'undefined' ? top : null].filter(Boolean);
       let rawPick = null;
-      for (const w of wins) {
+      for (const w of lsWins) {
         try { if (w.localStorage) { rawPick = w.localStorage.getItem('lr_init_starter_picks_v1'); if (rawPick) break; } } catch (_e) {}
       }
       if (rawPick && deckId === '默认套牌' && savedDeck.length <= 28) {
@@ -514,7 +537,7 @@
           if (cached) {
             img.src = cached;
           } else {
-            const vq = 'my64pn9k';
+            const vq = 'my6l5bmt';
             const q = vq && !vq.includes('BUILD_VER') ? ('?v=' + vq) : '';
             const primary = normBase + 'cards/' + c.id + '.webp' + q;
             let h = 2166136261;
@@ -604,13 +627,44 @@
     saveBtn.type = 'button';
     saveBtn.disabled = total !== 30;
     saveBtn.onclick = async () => {
-      if (draftDeck.length !== 30 || !globalThis.LRMVU) return;
-      await globalThis.LRMVU.update(s => {
-        s.已保存套牌 = s.已保存套牌 || {};
-        s.已保存套牌[deckId] = draftDeck.slice();
-      });
-      await globalThis.LRMVU.flush();
-      deckMsg = '已将最新 30 张出战套牌写入 MVU，下场战斗自动生效！';
+      if (draftDeck.length !== 30) return;
+      const nextDeck = draftDeck.slice();
+      writeLocalDeck(deckId, nextDeck);
+      if (combat) {
+        combat.已保存套牌 = combat.已保存套牌 || {};
+        combat.已保存套牌[deckId] = nextDeck.slice();
+      }
+      if (lastState && lastState.战斗系统) {
+        lastState.战斗系统.已保存套牌 = lastState.战斗系统.已保存套牌 || {};
+        lastState.战斗系统.已保存套牌[deckId] = nextDeck.slice();
+      }
+      if (globalThis.LRMVU) {
+        await globalThis.LRMVU.update(s => {
+          s.已保存套牌 = s.已保存套牌 || {};
+          s.已保存套牌[deckId] = nextDeck.slice();
+          s.当前套牌ID = deckId;
+        });
+        await globalThis.LRMVU.flush();
+        // Also mirror to latest message floor if user edited an earlier floor's status bar
+        try {
+          const upd = globalThis.LRMVU.api && globalThis.LRMVU.api('updateVariablesWith');
+          const getLast = globalThis.LRMVU.api && globalThis.LRMVU.api('getLastMessageId');
+          if (upd && getLast) {
+            const lastId = getLast();
+            if (lastId !== undefined && lastId !== null) {
+              await upd(vars => {
+                const host = (vars && vars.stat_data && typeof vars.stat_data === 'object') ? vars.stat_data : vars;
+                host.战斗系统 = (host.战斗系统 && typeof host.战斗系统 === 'object') ? host.战斗系统 : {};
+                host.战斗系统.已保存套牌 = host.战斗系统.已保存套牌 || {};
+                host.战斗系统.已保存套牌[deckId] = nextDeck.slice();
+                host.战斗系统.当前套牌ID = deckId;
+                return vars;
+              }, { type: 'message', message_id: lastId });
+            }
+          }
+        } catch (_e) {}
+      }
+      deckMsg = '已保存最新 30 张出战套牌（已跨楼层同步，下场战斗立即生效）！';
       renderDeck(lastState || state);
     };
     const resetBtn = el('button', 'lr-mini-btn', '还原');
