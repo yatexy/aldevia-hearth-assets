@@ -1,4 +1,4 @@
-/* Aldevia Hearth Cloud App Bundle (lr-status-css) v=my6z74i8 */
+/* Aldevia Hearth Cloud App Bundle (lr-status-css) v=my6zot3v */
 (function(){
   if (typeof document !== 'undefined' && !document.getElementById("lr-status-css")) {
     const st = document.createElement('style');
@@ -537,7 +537,7 @@
           if (cached) {
             img.src = cached;
           } else {
-            const vq = 'my6z74i8';
+            const vq = 'my6zot3v';
             const q = vq && !vq.includes('BUILD_VER') ? ('?v=' + vq) : '';
             const primary = normBase + 'cards/' + c.id + '.webp' + q;
             let h = 2166136261;
@@ -877,29 +877,29 @@
       renderer.outputColorSpace = THREE.SRGBColorSpace;
 
       const scene = new THREE.Scene();
-      scene.background = new THREE.Color(0x0c1b2e);
-      scene.fog = new THREE.FogExp2(0x0c1b2e, 0.0014);
+      scene.background = new THREE.Color(0x0c1420);
+      scene.fog = new THREE.FogExp2(0x0c1420, 0.00085);
 
-      const camera = new THREE.PerspectiveCamera(42, Math.max(1, wrap.clientWidth) / Math.max(1, wrap.clientHeight), 1, 1500);
-      camera.position.set(0, 195, 240);
+      const camera = new THREE.PerspectiveCamera(40, Math.max(1, wrap.clientWidth) / Math.max(1, wrap.clientHeight), 0.8, 1600);
+      camera.position.set(0, 185, 228);
 
       const controls = new OrbitControls(camera, canvas);
       controls.enableDamping = true;
       controls.dampingFactor = 0.08;
-      controls.minDistance = 26;
+      controls.minDistance = 12;
       controls.maxDistance = 420;
-      controls.maxPolarAngle = Math.PI * 0.46;
-      controls.minPolarAngle = 0.14;
+      controls.maxPolarAngle = Math.PI * 0.47;
+      controls.minPolarAngle = 0.12;
       controls.target.set(0, 4, 6);
       controls.update();
 
-      const hemi = new THREE.HemisphereLight(0x8db6e8, 0x261d24, 0.72);
+      const hemi = new THREE.HemisphereLight(0xa4c8f0, 0x2a242c, 0.82);
       scene.add(hemi);
-      const sun = new THREE.DirectionalLight(0xffe1b0, 2.35);
-      sun.position.set(140, 180, 130);
+      const sun = new THREE.DirectionalLight(0xffe9c4, 2.55);
+      sun.position.set(145, 190, 125);
       scene.add(sun);
-      const rim = new THREE.DirectionalLight(0x74a4ff, 0.55);
-      rim.position.set(-140, 100, -120);
+      const rim = new THREE.DirectionalLight(0x78b0ff, 0.65);
+      rim.position.set(-145, 110, -120);
       scene.add(rim);
 
       const beaconGroup = new THREE.Group();
@@ -983,7 +983,7 @@
       const base = rawBase.endsWith('/') ? rawBase : (rawBase + '/');
       const vq = '/*__BUILD_VER__*/';
       const q = vq && !vq.includes('BUILD_VER') ? ('?v=' + vq) : '';
-      const glbUrl = base + 'maps/aldevia_rts_v2.glb' + q;
+      const glbUrl = base + 'maps/aldevia_rts_v3.glb' + q;
 
       const loader = new GLTFLoader();
       const draco = new DRACOLoader();
