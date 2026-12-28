@@ -1,4 +1,4 @@
-/* Aldevia Hearth Cloud App Bundle (lr-reward-css) v=my6lp4ut */
+/* Aldevia Hearth Cloud App Bundle (lr-reward-css) v=my6maevs */
 (function(){
   if (typeof document !== 'undefined' && !document.getElementById("lr-reward-css")) {
     const st = document.createElement('style');
@@ -326,7 +326,8 @@
       pool: 'story',
       custom_story: true
     });
-    if (type === 'spell' && !card.spell) {
+    const hasCastTrigger = Array.isArray(card.triggers) && card.triggers.some(tr => tr && tr.event === 'cast_spell' && tr.effect);
+    if (type === 'spell' && !card.spell && !hasCastTrigger) {
       card.spell = rawStory.effect || { op: 'damage', target: 'choose', value: Math.max(1, Math.min(8, cost + 1)) };
     }
 
@@ -440,7 +441,7 @@
   function cardArtImg(card, artBase) {
     if (!artBase || !card) return '';
     const base = artBase.endsWith('/') ? artBase : (artBase + '/');
-    const vq = 'my6lp4ut';
+    const vq = 'my6maevs';
     const q = vq && !vq.includes('BUILD_VER') ? ('?v=' + vq) : '';
     const primary = base + 'cards/' + card.id + '.webp' + q;
     let h = 2166136261;

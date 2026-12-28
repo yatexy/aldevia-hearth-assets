@@ -1,4 +1,4 @@
-/* Aldevia Hearth Cloud App Bundle (lr-battle-css) v=my6lp4ut */
+/* Aldevia Hearth Cloud App Bundle (lr-battle-css) v=my6maevs */
 (function(){
   if (typeof document !== 'undefined' && !document.getElementById("lr-battle-css")) {
     const st = document.createElement('style');
@@ -459,8 +459,21 @@
       on_discard: raw.on_discard ? normalizeEffect(raw.on_discard) : null,
       triggers: normalizeTriggers(raw.triggers),
       tokens: Array.isArray(raw.tokens) ? raw.tokens : [],
+      extra_spell_effects: [],
       spell: raw.spell ? normalizeEffect(raw.spell) : (type === 'spell' && raw.effect ? normalizeEffect(raw.effect) : null)
     };
+    // Support spells whose effects are authored in triggers:[{event:'cast_spell', effect:{...}}, ...]
+    if (type === 'spell' && Array.isArray(card.triggers) && card.triggers.length) {
+      const castEffects = card.triggers.filter(tr => tr && tr.event === 'cast_spell' && tr.effect).map(tr => tr.effect);
+      if (castEffects.length) {
+        if (!card.spell) {
+          card.spell = castEffects[0];
+          card.extra_spell_effects = castEffects.slice(1);
+        } else {
+          card.extra_spell_effects = castEffects;
+        }
+      }
+    }
     // Bridge weapon triggers (e.g. AI writes triggers:[{subject:'self',event:'attack',...}] on a weapon)
     if (type === 'weapon' && Array.isArray(card.triggers) && card.triggers.length) {
       card.triggers.forEach(tr => {
@@ -1170,18 +1183,37 @@
 
   function dispatchBoardTriggers(game, eventName, actorWho, actorUidOrHero) {
     if (game.winner || (game.triggerDepth || 0) >= MAX_TRIGGER_DEPTH) return;
+    const isTurnTick = eventName === 'turn_start' || eventName === 'turn_end';
     for (const listenerWho of ['player', 'enemy']) {
-      const board = side(game, listenerWho).board.slice();
+      const hero = side(game, listenerWho);
+      const board = hero.board.slice();
       for (const unit of board) {
         if (game.winner) return;
         if (!unit.triggers || !unit.triggers.length) continue;
-        if (!side(game, listenerWho).board.some(live => live.uid === unit.uid)) continue;
+        if (!hero.board.some(live => live.uid === unit.uid)) continue;
         for (const trig of unit.triggers) {
           if (trig.event !== eventName) continue;
-          if (!matchTriggerSubject(trig.subject, listenerWho, unit.uid, actorWho, actorUidOrHero)) continue;
+          const matched = (isTurnTick && trig.subject === 'self' && actorWho === listenerWho)
+            || matchTriggerSubject(trig.subject, listenerWho, unit.uid, actorWho, actorUidOrHero);
+          if (!matched) continue;
           resolveEffect(game, listenerWho, trig.effect, {
             sourceCard: game.catalog[unit.cardId],
             selfUid: unit.uid,
+            isSpell: false
+          });
+        }
+      }
+      // Also fire weapon triggers (e.g. friendly_minion death, weapon kill, turn_end)
+      if (!game.winner && hero.weapon && Array.isArray(hero.weapon.triggers) && hero.weapon.triggers.length) {
+        for (const trig of hero.weapon.triggers) {
+          if (game.winner) return;
+          if (trig.event !== eventName) continue;
+          const matched = (isTurnTick && trig.subject === 'self' && actorWho === listenerWho)
+            || matchTriggerSubject(trig.subject, listenerWho, 'weapon', actorWho, actorUidOrHero);
+          if (!matched) continue;
+          resolveEffect(game, listenerWho, trig.effect, {
+            sourceCard: game.catalog[hero.weapon.cardId],
+            selfUid: 'weapon',
             isSpell: false
           });
         }
@@ -1512,14 +1544,22 @@
         resolveEffect(game, who, other.on_minion_summon, { sourceCard: game.catalog[other.cardId], selfUid: other.uid, summonedUid: unit.uid, isSpell: false });
       }
     });
-    if (!summonedByEffect && card.battlecry) {
-      if (card.battlecry.op !== 'shudderwock_replay') {
+    const selfBcTrigs = (!summonedByEffect && Array.isArray(unit.triggers))
+      ? unit.triggers.filter(tr => tr && tr.subject === 'self' && tr.event === 'battlecry' && tr.effect)
+      : [];
+    if (!summonedByEffect && (card.battlecry || selfBcTrigs.length)) {
+      if (card.battlecry && card.battlecry.op !== 'shudderwock_replay') {
         hero.battlecriesPlayed = hero.battlecriesPlayed || [];
         hero.battlecriesPlayed.push({ cardId: card.id, effect: clone(card.battlecry) });
       }
       const repeat = (hasBoardAura(game, who, 'double_battlecry') || (who === 'enemy' && game.bossRules.some(r => r.type === 'shudder_double_bc'))) ? 2 : 1;
       for (let r = 0; r < repeat && !game.winner; r += 1) {
-        resolveEffect(game, who, card.battlecry, { sourceCard: card, selfUid: unit.uid, chosenTarget: sourceTarget, isSpell: false });
+        if (card.battlecry) {
+          resolveEffect(game, who, card.battlecry, { sourceCard: card, selfUid: unit.uid, chosenTarget: sourceTarget, isSpell: false });
+        }
+        selfBcTrigs.forEach(tr => {
+          if (!game.winner) resolveEffect(game, who, tr.effect, { sourceCard: card, selfUid: unit.uid, chosenTarget: sourceTarget, isSpell: false });
+        });
       }
       dispatchBoardTriggers(game, 'battlecry', who, unit.uid);
     }
@@ -1688,7 +1728,8 @@
       deathrattle: card.deathrattle ? clone(card.deathrattle) : null,
       on_attack: card.on_attack ? clone(card.on_attack) : null,
       on_turn_start: card.on_turn_start ? clone(card.on_turn_start) : null,
-      on_turn_end: card.on_turn_end ? clone(card.on_turn_end) : null
+      on_turn_end: card.on_turn_end ? clone(card.on_turn_end) : null,
+      triggers: Array.isArray(card.triggers) ? clone(card.triggers) : []
     };
     pushEvent(game, { kind: 'equip', who, name: card.name });
     if (card.battlecry) {
@@ -1781,6 +1822,11 @@
         hero.spellFactionsCast = hero.spellFactionsCast || [];
         if (card.faction && !hero.spellFactionsCast.includes(card.faction)) hero.spellFactionsCast.push(card.faction);
         resolveEffect(game, who, card.spell, { sourceCard: card, chosenTarget: target, isSpell: true });
+        if (Array.isArray(card.extra_spell_effects) && card.extra_spell_effects.length) {
+          card.extra_spell_effects.forEach(extraEff => {
+            if (!game.winner) resolveEffect(game, who, extraEff, { sourceCard: card, chosenTarget: target, isSpell: true });
+          });
+        }
         hero.graveyard.push(id);
         // Lorewalker Cho mirror aura on either side of the board!
         if (hasBoardAura(game, 'player', 'cho_mirror_spell') || hasBoardAura(game, 'enemy', 'cho_mirror_spell')) {
@@ -2124,6 +2170,9 @@
             if (ctx && ctx.selfUid && u.uid === ctx.selfUid) return;
             applyBuff(u);
           });
+        } else if (rawTarget === 'random_friendly_minion') {
+          const pool = mine.board.filter(u => u.health > 0 && (!ctx || !ctx.selfUid || u.uid !== ctx.selfUid));
+          if (pool.length) applyBuff(pool[Math.floor(game.random() * pool.length)]);
         } else if (rawTarget === 'self' && ctx && ctx.selfUid) {
           const f = findUnit(game, ctx.selfUid);
           if (f) applyBuff(f.unit);
@@ -2997,6 +3046,9 @@
         damageHero(game, who, counterDmg);
         game.log.push(`${defender.name}触发【反伤】，自动反击${mine.name}造成${counterDmg}点伤害！`);
       }
+      if (defender.health <= 0 && !game.winner) {
+        dispatchBoardTriggers(game, 'kill', who, 'weapon');
+      }
       game.log.push(`${mine.name}持《${wep.name}》斩击${defender.name}（自身受${taken}伤）`);
       recordHistory(game, {
         side: who, kind: 'weapon_unit', icon: '刃', cardId: wep.cardId,
@@ -3047,11 +3099,19 @@
           }
           pushEvent(game, { kind: 'death', who, uid: unit.uid, name: unit.name });
           dispatchBoardTriggers(game, 'death', who, unit.uid);
-          game.log.push(`${unit.name}退场${unit.deathrattle ? '（触发亡语）' : ''}`);
-          if (unit.deathrattle) {
+          const selfDrTrigs = Array.isArray(unit.triggers)
+            ? unit.triggers.filter(tr => tr && tr.subject === 'self' && (tr.event === 'death' || tr.event === 'deathrattle') && tr.effect)
+            : [];
+          game.log.push(`${unit.name}退场${(unit.deathrattle || selfDrTrigs.length) ? '（触发亡语）' : ''}`);
+          if (unit.deathrattle || selfDrTrigs.length) {
             const drTimes = (hasBoardAura(game, who, 'double_deathrattle') || (who === 'enemy' && game.bossRules.some(r => r.type === 'baron_double_dr'))) ? 2 : 1;
             for (let t = 0; t < drTimes && !game.winner; t += 1) {
-              resolveEffect(game, who, unit.deathrattle, { sourceCard: game.catalog[unit.cardId], isSpell: false });
+              if (unit.deathrattle) {
+                resolveEffect(game, who, unit.deathrattle, { sourceCard: game.catalog[unit.cardId], isSpell: false });
+              }
+              selfDrTrigs.forEach(tr => {
+                if (!game.winner) resolveEffect(game, who, tr.effect, { sourceCard: game.catalog[unit.cardId], isSpell: false });
+              });
             }
             dispatchBoardTriggers(game, 'deathrattle', who, unit.uid);
           }
@@ -4579,7 +4639,7 @@
   const esc = v => String(v == null ? '' : v).replace(/[&<>"']/g, c => escMap[c]);
   const fmtCardText = v => esc(v || '').replace(/战吼|亡语|嘲讽|圣盾|突袭|冲锋|吸血|剧毒|风怒|潜行|复生|扰魔|冻结|发现|回响|抉择|超杀|法术伤害|对战开始时|回合结束时|回合开始时/g, m => '<b>' + m + '</b>');
   const wait = ms => new Promise(r => setTimeout(r, ms));
-  const ASSET_VER = 'my6lp4ut';
+  const ASSET_VER = 'my6maevs';
   let artBaseUrl = '';
   let currentChapter = 1;
   let userAvatarUrl = '';
