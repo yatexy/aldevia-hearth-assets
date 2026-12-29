@@ -1,4 +1,4 @@
-/* Aldevia Hearth Cloud App Bundle (lr-battle-css) v=my70v2bf */
+/* Aldevia Hearth Cloud App Bundle (lr-battle-css) v=my8zmnqo */
 (function(){
   if (typeof document !== 'undefined' && !document.getElementById("lr-battle-css")) {
     const st = document.createElement('style');
@@ -474,15 +474,19 @@
         }
       }
     }
-    // Bridge weapon triggers (e.g. AI writes triggers:[{subject:'self',event:'attack',...}] on a weapon)
+    // Bridge weapon triggers (ONLY subject==='self', and remove promoted ones so they never double-fire or mis-fire)
     if (type === 'weapon' && Array.isArray(card.triggers) && card.triggers.length) {
+      const keptTriggers = [];
       card.triggers.forEach(tr => {
         if (!tr || !tr.effect) return;
-        if (!card.on_attack && tr.event === 'attack') card.on_attack = tr.effect;
-        else if (!card.on_turn_start && tr.event === 'turn_start') card.on_turn_start = tr.effect;
-        else if (!card.on_turn_end && tr.event === 'turn_end') card.on_turn_end = tr.effect;
-        else if (!card.deathrattle && (tr.event === 'death' || tr.event === 'deathrattle')) card.deathrattle = tr.effect;
+        const isSelf = !tr.subject || tr.subject === 'self';
+        if (isSelf && !card.on_attack && tr.event === 'attack') card.on_attack = tr.effect;
+        else if (isSelf && !card.on_turn_start && tr.event === 'turn_start') card.on_turn_start = tr.effect;
+        else if (isSelf && !card.on_turn_end && tr.event === 'turn_end') card.on_turn_end = tr.effect;
+        else if (isSelf && !card.deathrattle && (tr.event === 'death' || tr.event === 'deathrattle')) card.deathrattle = tr.effect;
+        else keptTriggers.push(tr);
       });
+      card.triggers = keptTriggers;
     }
     assert(type !== 'spell' || card.spell, `法术必须有spell效果: ${card.id}`);
     return card;
@@ -1652,7 +1656,7 @@
     if (!card) return false;
     const eff = card.type === 'spell' ? card.spell : card.battlecry;
     if (!eff || !CHOOSE_TARGETS.has(eff.target)) return false;
-    return ['damage', 'buff', 'buff_spell_damage', 'heal', 'destroy', 'silence', 'silence_and_freeze', 'mind_control', 'bounce', 'grant_deathrattle', 'destroy_taunt', 'set_hero_hp', 'strip_keyword'].includes(eff.op);
+    return ['damage', 'buff', 'buff_spell_damage', 'heal', 'destroy', 'silence', 'silence_and_freeze', 'mind_control', 'bounce', 'grant_deathrattle', 'destroy_taunt', 'set_hero_hp', 'strip_keyword', 'gain_random_bonus_keyword'].includes(eff.op);
   }
 
   function getValidTargets(game, who, card) {
@@ -1678,7 +1682,7 @@
     if (tgtMode === 'any_character') return ['enemy_hero', 'self_hero', ...enemyUnits, ...friendlyUnits];
     if (tgtMode === 'enemy_character') return ['enemy_hero', ...enemyUnits];
 
-    if (eff.op === 'buff' || eff.op === 'buff_spell_damage' || eff.op === 'grant_deathrattle') {
+    if (eff.op === 'buff' || eff.op === 'buff_spell_damage' || eff.op === 'grant_deathrattle' || eff.op === 'gain_random_bonus_keyword') {
       return friendlyUnits;
     }
     if (eff.op === 'heal') {
@@ -1814,6 +1818,11 @@
         pushEvent(game, { kind: 'hero_transform', who, name: card.name });
         if (card.battlecry) {
           resolveEffect(game, who, card.battlecry, { sourceCard: card, chosenTarget: target, isSpell: false });
+        }
+        if (Array.isArray(card.triggers) && card.triggers.length) {
+          card.triggers.filter(tr => tr && tr.subject === 'self' && tr.event === 'battlecry' && tr.effect).forEach(tr => {
+            if (!game.winner) resolveEffect(game, who, tr.effect, { sourceCard: card, chosenTarget: target, isSpell: false });
+          });
         }
         hero.graveyard.push(id);
       } else {
@@ -2083,22 +2092,36 @@
         if (!effect.empty) mine.mana = Math.min(cap, mine.mana + effect.value);
       } else if (effect.op === 'heal') {
         const healVal = (effect.value || 0) + bonus;
+        const healUnit = (ownerKey, u) => {
+          const beforeHp = u.health;
+          u.health = Math.min(u.maxHealth, u.health + healVal);
+          const actualH = u.health - beforeHp;
+          const overH = (beforeHp + healVal) - u.maxHealth;
+          if (actualH > 0) {
+            pushEvent(game, { kind: 'heal', who: ownerKey, target: u.uid, value: actualH });
+            dispatchBoardTriggers(game, 'healed', ownerKey, u.uid);
+          }
+          if (overH > 0) {
+            dispatchBoardTriggers(game, 'overhealed', ownerKey, u.uid);
+          }
+        };
         if (rawTarget === 'enemy_hero') healHero(game, enemy, healVal);
-        else if (rawTarget && rawTarget !== 'self_hero' && rawTarget !== 'self') {
+        else if (rawTarget === 'all_friendly_minions') mine.board.slice().forEach(u => healUnit(who, u));
+        else if (rawTarget === 'all_minions') {
+          mine.board.slice().forEach(u => healUnit(who, u));
+          foe.board.slice().forEach(u => healUnit(enemy, u));
+        } else if (rawTarget === 'all_characters') {
+          healHero(game, who, healVal);
+          healHero(game, enemy, healVal);
+          mine.board.slice().forEach(u => healUnit(who, u));
+          foe.board.slice().forEach(u => healUnit(enemy, u));
+        } else if (rawTarget === 'random_friendly_minion') {
+          const pool = mine.board.filter(u => u.health > 0);
+          if (pool.length) healUnit(who, pool[Math.floor(game.random() * pool.length)]);
+        } else if (rawTarget && rawTarget !== 'self_hero' && rawTarget !== 'self') {
           const found = findUnit(game, rawTarget);
-          if (found) {
-            const beforeHp = found.unit.health;
-            found.unit.health = Math.min(found.unit.maxHealth, found.unit.health + healVal);
-            const actualH = found.unit.health - beforeHp;
-            const overH = (beforeHp + healVal) - found.unit.maxHealth;
-            if (actualH > 0) {
-              pushEvent(game, { kind: 'heal', who: found.who, target: found.unit.uid, value: actualH });
-              dispatchBoardTriggers(game, 'healed', found.who, found.unit.uid);
-            }
-            if (overH > 0) {
-              dispatchBoardTriggers(game, 'overhealed', found.who, found.unit.uid);
-            }
-          } else healHero(game, who, healVal);
+          if (found) healUnit(found.who, found.unit);
+          else healHero(game, who, healVal);
         } else {
           healHero(game, who, healVal);
         }
@@ -2119,6 +2142,13 @@
           foe.board.slice().forEach(u => {
             totalDamageDealt += hitUnit(game, enemy, u, dmg, { freeze: hasFreeze });
           });
+        } else if (rawTarget === 'all_minions') {
+          mine.board.slice().forEach(u => {
+            totalDamageDealt += hitUnit(game, who, u, dmg, { freeze: hasFreeze });
+          });
+          foe.board.slice().forEach(u => {
+            totalDamageDealt += hitUnit(game, enemy, u, dmg, { freeze: hasFreeze });
+          });
         } else if (rawTarget === 'all_enemy_minions') {
           foe.board.slice().forEach(u => {
             totalDamageDealt += hitUnit(game, enemy, u, dmg, { freeze: hasFreeze });
@@ -2128,6 +2158,12 @@
           foe.board.slice().forEach(u => {
             totalDamageDealt += hitUnit(game, enemy, u, dmg, { freeze: hasFreeze });
           });
+        } else if (rawTarget === 'random_enemy_minion') {
+          const pool = foe.board.filter(u => u.health > 0 && !u.keywords.includes('stealth'));
+          if (pool.length) {
+            const pick = pool[Math.floor(game.random() * pool.length)];
+            totalDamageDealt += hitUnit(game, enemy, pick, dmg, { freeze: hasFreeze });
+          }
         } else if (rawTarget === 'random_enemy') {
           const pool = ['enemy_hero', ...foe.board.filter(u => !u.keywords.includes('stealth')).map(u => u.uid)];
           const pick = pool[Math.floor(game.random() * pool.length)] || 'enemy_hero';
@@ -2170,6 +2206,9 @@
             if (ctx && ctx.selfUid && u.uid === ctx.selfUid) return;
             applyBuff(u);
           });
+        } else if (rawTarget === 'all_minions') {
+          mine.board.forEach(applyBuff);
+          foe.board.forEach(applyBuff);
         } else if (rawTarget === 'random_friendly_minion') {
           const pool = mine.board.filter(u => u.health > 0 && (!ctx || !ctx.selfUid || u.uid !== ctx.selfUid));
           if (pool.length) applyBuff(pool[Math.floor(game.random() * pool.length)]);
@@ -2201,6 +2240,14 @@
         } else if (rawTarget === 'random_enemy_minion') {
           if (foe.board.length) {
             const pick = foe.board[Math.floor(game.random() * foe.board.length)];
+            pick.health = 0;
+            pushEvent(game, { kind: 'destroy', who: enemy, target: pick.uid });
+            game.log.push(`精准消灭了《${pick.name}》`);
+          }
+        } else if (rawTarget === 'random_enemy') {
+          const pool = foe.board.filter(u => u.health > 0);
+          if (pool.length) {
+            const pick = pool[Math.floor(game.random() * pool.length)];
             pick.health = 0;
             pushEvent(game, { kind: 'destroy', who: enemy, target: pick.uid });
             game.log.push(`精准消灭了《${pick.name}》`);
@@ -2237,7 +2284,10 @@
           game.log.push(`《${u.name}》被沉默了`);
         };
         if (rawTarget === 'all_enemy_minions') foe.board.forEach(doSilence);
-        else if (rawTarget) {
+        else if (rawTarget === 'all_minions') { mine.board.forEach(doSilence); foe.board.forEach(doSilence); }
+        else if (rawTarget === 'random_enemy_minion') {
+          if (foe.board.length) doSilence(foe.board[Math.floor(game.random() * foe.board.length)]);
+        } else if (rawTarget) {
           const found = findUnit(game, rawTarget);
           if (found) doSilence(found.unit);
         }
@@ -2276,6 +2326,10 @@
         if (rawTarget === 'all_minions') {
           mine.board.slice().forEach(u => doBounce(who, u));
           foe.board.slice().forEach(u => doBounce(enemy, u));
+        } else if (rawTarget === 'all_enemy_minions') {
+          foe.board.slice().forEach(u => doBounce(enemy, u));
+        } else if (rawTarget === 'random_enemy_minion') {
+          if (foe.board.length) doBounce(enemy, foe.board[Math.floor(game.random() * foe.board.length)]);
         } else if (rawTarget) {
           const found = findUnit(game, rawTarget);
           if (found) doBounce(found.who, found.unit);
@@ -2634,10 +2688,9 @@
         });
         game.log.push(`【头条孤注】抽满手牌（抽了${drawn}张），并使牌库剩余卡牌法力消耗永久 -1！`);
       } else if (effect.op === 'gain_random_bonus_keyword') {
-        const f = ctx && ctx.selfUid ? findUnit(game, ctx.selfUid) : null;
-        if (f) {
-          const pool = ['divine_shield', 'lifesteal', 'reborn', 'elusive', 'windfury', 'rush', 'poisonous', 'stealth']
-            .filter(k => !f.unit.keywords.includes(k));
+        const kwPool = ['divine_shield', 'lifesteal', 'reborn', 'elusive', 'windfury', 'rush', 'poisonous', 'stealth'];
+        const grantKw = f => {
+          const pool = kwPool.filter(k => !f.unit.keywords.includes(k));
           if (pool.length) {
             const kw = pool[Math.floor(game.random() * pool.length)];
             f.unit.keywords.push(kw);
@@ -2646,6 +2699,17 @@
             pushEvent(game, { kind: 'buff', who: f.who, target: f.unit.uid, attack: 0, health: 0 });
             game.log.push(`${f.unit.name}获得随机额外效果【${KEYWORD_LABELS[kw] || kw}】！`);
           }
+        };
+        if (rawTarget === 'all_friendly_minions') {
+          mine.board.forEach(u => grantKw({ who, unit: u }));
+        } else if (rawTarget === 'random_friendly_minion') {
+          if (mine.board.length) grantKw({ who, unit: mine.board[Math.floor(game.random() * mine.board.length)] });
+        } else if (rawTarget && rawTarget !== 'self' && rawTarget !== 'self_hero') {
+          const f = findUnit(game, rawTarget);
+          if (f) grantKw(f);
+        } else if (ctx && ctx.selfUid) {
+          const f = findUnit(game, ctx.selfUid);
+          if (f) grantKw(f);
         }
       } else if (effect.op === 'prince_rally_cecilia') {
         const tok = game.catalog.tok_cecilia_1_1 || {
@@ -2694,7 +2758,12 @@
           game.log.push('【焚天红莲】场上未见王子随从，未触发嘲讽护盾。');
         }
       } else if (effect.op === 'strip_keyword') {
-        const found = rawTarget ? findUnit(game, rawTarget) : null;
+        let found = rawTarget ? findUnit(game, rawTarget) : null;
+        if (!found && rawTarget === 'random_enemy_minion' && foe.board.length) {
+          const withKws = foe.board.filter(u => Array.isArray(u.keywords) && u.keywords.length > 0);
+          const pick = (withKws.length ? withKws : foe.board)[Math.floor(game.random() * (withKws.length ? withKws.length : foe.board.length))];
+          if (pick) found = { who: enemy, unit: pick };
+        }
         if (found) {
           const kws = Array.isArray(found.unit.keywords) ? found.unit.keywords : [];
           if (kws.length > 0) {
@@ -2917,6 +2986,8 @@
     if (target === 'hero' || target === 'enemy_hero') {
       assert(!taunts.length, '必须先击破敌方具有【嘲讽】的护卫');
       assert(!attacker.rushOnly, '【突袭】随从在登场回合只能攻击敌方随从');
+      dispatchBoardTriggers(game, 'attack', who, attacker.uid);
+      dispatchBoardTriggers(game, 'attacked', foeKey, 'hero');
       const dealt = damageHero(game, foeKey, attacker.attack);
       if (attacker.keywords.includes('lifesteal') && dealt > 0) healHero(game, who, dealt);
       game.log.push(`${attacker.name}直击${foe.name}，造成${attacker.attack}点伤害`);
@@ -3013,6 +3084,8 @@
     const taunts = foe.board.filter(unit => unit.keywords.includes('taunt') && !unit.keywords.includes('stealth'));
     if (target === 'hero' || target === 'enemy_hero') {
       assert(!taunts.length, '必须先击破敌方具有【嘲讽】的护卫');
+      dispatchBoardTriggers(game, 'attack', who, 'hero');
+      dispatchBoardTriggers(game, 'attacked', foeKey, 'hero');
       const dealt = damageHero(game, foeKey, wep.attack);
       if (wep.keywords.includes('lifesteal') && dealt > 0) healHero(game, who, dealt);
       game.log.push(`${mine.name}挥舞《${wep.name}》直击${foe.name}，造成${wep.attack}点伤害`);
@@ -3026,6 +3099,8 @@
       const defender = defIdx >= 0 ? foe.board[defIdx] : null;
       assert(defender && !defender.keywords.includes('stealth'), '目标不存在或处于【潜行】状态');
       if (taunts.length) assert(defender.keywords.includes('taunt'), '必须优先攻击具有【嘲讽】的随从');
+      dispatchBoardTriggers(game, 'attack', who, 'hero');
+      dispatchBoardTriggers(game, 'attacked', foeKey, defender.uid);
       const dealt = hitUnit(game, foeKey, defender, wep.attack, {
         poisonous: wep.keywords.includes('poisonous'),
         freeze: wep.keywords.includes('freeze')
@@ -3048,6 +3123,7 @@
       }
       if (defender.health <= 0 && !game.winner) {
         dispatchBoardTriggers(game, 'kill', who, 'weapon');
+        dispatchBoardTriggers(game, 'kill', who, 'hero');
       }
       game.log.push(`${mine.name}持《${wep.name}》斩击${defender.name}（自身受${taken}伤）`);
       recordHistory(game, {
@@ -4639,7 +4715,7 @@
   const esc = v => String(v == null ? '' : v).replace(/[&<>"']/g, c => escMap[c]);
   const fmtCardText = v => esc(v || '').replace(/战吼|亡语|嘲讽|圣盾|突袭|冲锋|吸血|剧毒|风怒|潜行|复生|扰魔|冻结|发现|回响|抉择|超杀|法术伤害|对战开始时|回合结束时|回合开始时/g, m => '<b>' + m + '</b>');
   const wait = ms => new Promise(r => setTimeout(r, ms));
-  const ASSET_VER = 'my70v2bf';
+  const ASSET_VER = 'my8zmnqo';
   let artBaseUrl = '';
   let currentChapter = 1;
   let userAvatarUrl = '';
