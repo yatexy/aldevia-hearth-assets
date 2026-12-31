@@ -1,4 +1,4 @@
-/* Aldevia Hearth Cloud App Bundle (lr-battle-css) v=myb9di7b */
+/* Aldevia Hearth Cloud App Bundle (lr-battle-css) v=myb9hzct */
 (function(){
   if (typeof document !== 'undefined' && !document.getElementById("lr-battle-css")) {
     const st = document.createElement('style');
@@ -586,10 +586,12 @@
       return facKeys[0];
     };
 
-    // Strict Legendary bounds by enemy tier (honoring explicit recipe.max_legendaries when provided!):
-    const defaultMaxLeg = tier === 'normal'
-      ? (chapterHint > 0 && chapterHint <= 2 ? 1 : 2)
-      : (tier === 'elite' ? 5 : 15);
+    // Strict Legendary bounds by enemy tier & chapter progression (prevents Ch1/Ch2 raid-boss floods!):
+    const defaultMaxLeg = chapterHint === 1
+      ? (tier === 'normal' ? 0 : (tier === 'elite' ? 1 : 2))
+      : chapterHint === 2
+        ? (tier === 'normal' ? 1 : (tier === 'elite' ? 2 : 3))
+        : (tier === 'normal' ? 2 : (tier === 'elite' ? 5 : 15));
     let maxLegendaries = (recipe && recipe.max_legendaries != null && Number.isFinite(Number(recipe.max_legendaries)))
       ? clamp(Number(recipe.max_legendaries), 0, defaultMaxLeg)
       : defaultMaxLeg;
@@ -597,9 +599,9 @@
       recipe && recipe.rarity_weights && recipe.rarity_weights.legendary != null && Number(recipe.rarity_weights.legendary) === 0
     );
     const explicitLowLeg = Boolean(
-      explicitZeroLeg || (recipe && recipe.max_legendaries != null && Number(recipe.max_legendaries) < 5)
+      explicitZeroLeg || maxLegendaries < 5 || (recipe && recipe.max_legendaries != null && Number(recipe.max_legendaries) < 5)
     );
-    const minLegendaries = (tier === 'boss' && !explicitLowLeg)
+    const minLegendaries = (tier === 'boss' && !explicitLowLeg && (!chapterHint || chapterHint >= 3))
       ? Math.min(maxLegendaries, clamp((recipe && recipe.min_legendaries) || 5, 5, 15))
       : 0;
 
@@ -755,9 +757,16 @@
     const preset = presetKey && presetMap[presetKey] ? clone(presetMap[presetKey]) : null;
     if (preset) {
       base.boss_preset = presetKey;
-      base.tier = base.tier || (base.enemy && base.enemy.tier) || preset.tier;
-      base.boss_rules = (Array.isArray(base.boss_rules) && base.boss_rules.length) ? base.boss_rules : (preset.boss_rules || []);
-      base.enemy = Object.assign({}, preset.enemy || {}, base.enemy || {});
+      // Preset tier, HP, rules, featured cards & deck_recipe are authoritative so AI cannot inflate early bosses!
+      base.tier = preset.tier || base.tier || 'elite';
+      base.boss_rules = (Array.isArray(preset.boss_rules) && preset.boss_rules.length) ? preset.boss_rules : (base.boss_rules || []);
+      const aiEnemy = base.enemy && typeof base.enemy === 'object' ? base.enemy : {};
+      base.enemy = Object.assign({}, aiEnemy, preset.enemy || {});
+      if (preset.enemy && preset.enemy.deck_recipe) {
+        base.enemy.deck_recipe = clone(preset.enemy.deck_recipe);
+        base.deck_recipe = clone(preset.enemy.deck_recipe);
+      }
+      if (!base.enemy.name && aiEnemy.name) base.enemy.name = aiEnemy.name;
     }
     const battleId = /^[a-z0-9_-]{1,64}$/i.test(base.battle_id || '')
       ? base.battle_id
@@ -4715,7 +4724,7 @@
   const esc = v => String(v == null ? '' : v).replace(/[&<>"']/g, c => escMap[c]);
   const fmtCardText = v => esc(v || '').replace(/战吼|亡语|嘲讽|圣盾|突袭|冲锋|吸血|剧毒|风怒|潜行|复生|扰魔|冻结|发现|回响|抉择|超杀|法术伤害|对战开始时|回合结束时|回合开始时/g, m => '<b>' + m + '</b>');
   const wait = ms => new Promise(r => setTimeout(r, ms));
-  const ASSET_VER = 'myb9di7b';
+  const ASSET_VER = 'myb9hzct';
   let artBaseUrl = '';
   let currentChapter = 1;
   let userAvatarUrl = '';
