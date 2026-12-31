@@ -1,4 +1,4 @@
-/* Aldevia Hearth Cloud App Bundle (lr-battle-css) v=myb9hzct */
+/* Aldevia Hearth Cloud App Bundle (lr-battle-css) v=mybazubh */
 (function(){
   if (typeof document !== 'undefined' && !document.getElementById("lr-battle-css")) {
     const st = document.createElement('style');
@@ -3017,11 +3017,14 @@
       const defHpBefore = defender.health;
       dispatchBoardTriggers(game, 'attack', who, attacker.uid);
       dispatchBoardTriggers(game, 'attacked', foeKey, defender.uid);
-      const dealt = hitUnit(game, foeKey, defender, attacker.attack, {
+      // Snapshot simultaneous combat damage BEFORE hitUnit() triggers Frenzy/damaged buffs!
+      const atkDmg = attacker.attack;
+      const defDmg = defender.attack;
+      const dealt = hitUnit(game, foeKey, defender, atkDmg, {
         poisonous: attacker.keywords.includes('poisonous'),
         freeze: attacker.keywords.includes('freeze')
       });
-      const taken = hitUnit(game, who, attacker, defender.attack, {
+      const taken = hitUnit(game, who, attacker, defDmg, {
         poisonous: defender.keywords.includes('poisonous'),
         freeze: defender.keywords.includes('freeze')
       });
@@ -3031,7 +3034,7 @@
       // Modular keyword: cleave (横扫)
       if (attacker.keywords.includes('cleave')) {
         [foe.board[defIdx - 1], foe.board[defIdx + 1]].filter(Boolean).forEach(adj => {
-          hitUnit(game, foeKey, adj, attacker.attack, { poisonous: attacker.keywords.includes('poisonous'), freeze: attacker.keywords.includes('freeze') });
+          hitUnit(game, foeKey, adj, atkDmg, { poisonous: attacker.keywords.includes('poisonous'), freeze: attacker.keywords.includes('freeze') });
         });
       }
       // Modular keyword: thorns (反伤：受击后自动反击攻击者一次)
@@ -4724,7 +4727,7 @@
   const esc = v => String(v == null ? '' : v).replace(/[&<>"']/g, c => escMap[c]);
   const fmtCardText = v => esc(v || '').replace(/战吼|亡语|嘲讽|圣盾|突袭|冲锋|吸血|剧毒|风怒|潜行|复生|扰魔|冻结|发现|回响|抉择|超杀|法术伤害|对战开始时|回合结束时|回合开始时/g, m => '<b>' + m + '</b>');
   const wait = ms => new Promise(r => setTimeout(r, ms));
-  const ASSET_VER = 'myb9hzct';
+  const ASSET_VER = 'mybazubh';
   let artBaseUrl = '';
   let currentChapter = 1;
   let userAvatarUrl = '';
